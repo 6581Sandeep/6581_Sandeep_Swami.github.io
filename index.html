@@ -1,681 +1,3297 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sandeep Swami — Data Analyst</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0a0f;
-    --surface: #12121a;
-    --border: #1e1e2e;
-    --accent: #00f5c4;
-    --accent2: #7c5cfc;
-    --accent3: #ff6b6b;
-    --text: #e8e8f0;
-    --muted: #6b6b80;
-    --card: #16161f;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandeep Swami — 4D Spatial Data Analyst Portfolio</title>
+  <meta name="description" content="Sandeep Swami — Junior Data Analyst specializing in Python, SQL, Power BI, ETL, and AI/ML. Interactive 4D & 3D Spatial Portfolio." />
 
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Space Mono', monospace;
-    overflow-x: hidden;
-    cursor: none;
-  }
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#04060d',
+            cyber: '#00f5d4',
+            violet: '#7b61ff',
+            magenta: '#ff2e93',
+            emeraldData: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
 
-  @media (hover: none) {
-    body { cursor: auto; }
-    .cursor, .cursor-ring { display: none; }
-  }
-
-  .cursor {
-    width: 12px; height: 12px;
-    background: var(--accent); border-radius: 50%;
-    position: fixed; pointer-events: none; z-index: 9999;
-    transition: transform 0.1s, opacity 0.3s;
-    mix-blend-mode: difference;
-  }
-  .cursor-ring {
-    width: 36px; height: 36px;
-    border: 1px solid var(--accent); border-radius: 50%;
-    position: fixed; pointer-events: none; z-index: 9998;
-    transition: transform 0.15s ease, opacity 0.3s;
-    mix-blend-mode: difference;
-  }
-
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 1000; opacity: 0.4;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.25rem 4rem;
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-  }
-  .nav-logo {
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
-    letter-spacing: -0.02em; color: var(--accent); z-index: 600;
-  }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: 0.75rem;
-    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  .hamburger {
-    display: none; flex-direction: column; gap: 5px;
-    cursor: pointer; z-index: 600; padding: 4px;
-    background: none; border: none;
-  }
-  .hamburger span {
-    display: block; width: 24px; height: 2px;
-    background: var(--accent); transition: transform 0.3s, opacity 0.3s;
-  }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .nav-overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(10,10,15,0.97); z-index: 550;
-    flex-direction: column; justify-content: center; align-items: center;
-    gap: 2.5rem; backdrop-filter: blur(20px);
-  }
-  .nav-overlay.open { display: flex; }
-  .nav-overlay a {
-    color: var(--text); text-decoration: none;
-    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
-    letter-spacing: -0.02em; transition: color 0.2s;
-  }
-  .nav-overlay a:hover { color: var(--accent); }
-
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    display: grid; grid-template-columns: 1fr 1fr;
-    align-items: center; padding: 8rem 4rem 4rem;
-    position: relative; overflow: hidden;
-  }
-  .hero-bg-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    animation: gridPulse 8s ease-in-out infinite;
-  }
-  @keyframes gridPulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
-  .hero-glow {
-    position: absolute; width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(0,245,196,0.08) 0%, transparent 70%);
-    top: -100px; right: -100px; pointer-events: none;
-    animation: glowFloat 6s ease-in-out infinite;
-  }
-  .hero-glow2 {
-    position: absolute; width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(124,92,252,0.08) 0%, transparent 70%);
-    bottom: -50px; left: 200px; pointer-events: none;
-    animation: glowFloat 8s ease-in-out infinite reverse;
-  }
-  @keyframes glowFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.05)} }
-
-  .hero-left { position: relative; z-index: 10; }
-  .hero-tag {
-    display: inline-block; font-size: 0.7rem; letter-spacing: 0.2em;
-    text-transform: uppercase; color: var(--accent);
-    border: 1px solid rgba(0,245,196,0.3); padding: 0.4rem 1rem;
-    margin-bottom: 2rem; animation: fadeUp 0.8s ease both;
-  }
-  h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.8rem, 6vw, 5.5rem);
-    font-weight: 800; line-height: 0.95; letter-spacing: -0.03em;
-    margin-bottom: 1.5rem; animation: fadeUp 0.8s 0.1s ease both;
-  }
-  h1 .line2 { color: var(--accent); }
-  h1 .line3 { color: var(--muted); font-weight: 400; font-size: 0.5em; letter-spacing: 0.05em; display: block; margin-top: 0.5rem; }
-  .hero-desc {
-    font-size: 0.85rem; line-height: 1.8; color: var(--muted);
-    max-width: 480px; margin-bottom: 2.5rem;
-    animation: fadeUp 0.8s 0.2s ease both;
-  }
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
-  .btn-primary {
-    display: inline-block; background: var(--accent); color: var(--bg);
-    font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase; padding: 0.9rem 2rem;
-    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
-  }
-  .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--accent2); }
-  .btn-secondary {
-    display: inline-block; border: 1px solid var(--muted); color: var(--muted);
-    font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em;
-    text-transform: uppercase; padding: 0.9rem 2rem; text-decoration: none;
-    transition: border-color 0.3s, color 0.3s; white-space: nowrap;
-  }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-  .hero-right {
-    position: relative; z-index: 10;
-    display: flex; justify-content: center; align-items: center;
-    animation: fadeIn 1s 0.4s ease both;
-  }
-  .data-visual { width: 380px; height: 380px; position: relative; }
-  .data-visual svg { width: 100%; height: 100%; }
-  .stat-pill {
-    position: absolute; background: var(--card); border: 1px solid var(--border);
-    padding: 0.75rem 1.25rem; font-size: 0.7rem; letter-spacing: 0.05em;
-  }
-  .stat-pill .val {
-    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
-    color: var(--accent); display: block;
-  }
-  .stat-pill.s1 { top: 10px; right: -20px; }
-  .stat-pill.s2 { bottom: 60px; right: -40px; border-color: rgba(124,92,252,0.4); }
-  .stat-pill.s2 .val { color: var(--accent2); }
-  .stat-pill.s3 { bottom: 20px; left: -10px; border-color: rgba(255,107,107,0.4); }
-  .stat-pill.s3 .val { color: var(--accent3); }
-
-  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
-  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
-
-  /* ── SECTIONS ── */
-  section { padding: 6rem 4rem; position: relative; }
-  .section-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
-  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem,4vw,3.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3rem; line-height: 1; }
-
-  /* ── ABOUT ── */
-  #about { border-top: 1px solid var(--border); }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .about-text { font-size: 0.9rem; line-height: 2; color: var(--muted); }
-  .about-text p { margin-bottom: 1.5rem; }
-  .about-text strong { color: var(--text); }
-  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
-  .stat-box { background: var(--card); padding: 2rem; text-align: center; }
-  .stat-box .num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 0.25rem; }
-  .stat-box .label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
-
-  /* ── SKILLS ── */
-  #skills { border-top: 1px solid var(--border); background: var(--surface); }
-  .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
-  .skill-category {
-    background: var(--card); border: 1px solid var(--border); padding: 2rem;
-    transition: border-color 0.3s, transform 0.3s; position: relative; overflow: hidden;
-  }
-  .skill-category::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
-  }
-  .skill-category:hover { border-color: rgba(0,245,196,0.3); transform: translateY(-4px); }
-  .skill-category:hover::before { transform: scaleX(1); }
-  .skill-icon { font-size: 1.5rem; margin-bottom: 1rem; }
-  .skill-cat-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 1.25rem; color: var(--text); }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .skill-tag { font-size: 0.65rem; letter-spacing: 0.05em; padding: 0.3rem 0.7rem; border: 1px solid var(--border); color: var(--muted); transition: all 0.2s; }
-  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* ── PROJECTS ── */
-  #projects { border-top: 1px solid var(--border); }
-  .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
-  .project-card {
-    background: var(--card); border: 1px solid var(--border); padding: 2.5rem;
-    position: relative; overflow: hidden; transition: transform 0.3s, border-color 0.3s; cursor: default;
-  }
-  .project-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(0,245,196,0.03),rgba(124,92,252,0.03)); opacity: 0; transition: opacity 0.3s; }
-  .project-card:hover { transform: translate(-3px,-3px); border-color: rgba(0,245,196,0.3); }
-  .project-card:hover::after { opacity: 1; }
-  .project-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: rgba(0,245,196,0.08); position: absolute; top: 1rem; right: 1.5rem; line-height: 1; }
-  .project-badge { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(0,245,196,0.3); padding: 0.25rem 0.7rem; display: inline-block; margin-bottom: 1.25rem; }
-  .project-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
-  .project-desc { font-size: 0.78rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem; }
-  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tech-chip { font-size: 0.6rem; padding: 0.2rem 0.6rem; background: rgba(0,245,196,0.05); border: 1px solid rgba(0,245,196,0.15); color: var(--accent); letter-spacing: 0.05em; }
-
-  /* ── EXPERIENCE ── */
-  #experience { border-top: 1px solid var(--border); background: var(--surface); }
-  .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .timeline-col-title { font-family: 'Syne', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-  .timeline-item { position: relative; padding-left: 1.5rem; margin-bottom: 2.5rem; }
-  .timeline-item::before { content: ''; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
-  .timeline-item::after { content: ''; position: absolute; left: 2.5px; top: 16px; width: 1px; height: calc(100% + 10px); background: var(--border); }
-  .timeline-item:last-child::after { display: none; }
-  .tl-date { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.5rem; }
-  .tl-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
-  .tl-org { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.75rem; }
-  .tl-desc { font-size: 0.75rem; line-height: 1.7; color: var(--muted); }
-
-  /* ── CERTS ── */
-  #certifications { border-top: 1px solid var(--border); }
-  .certs-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; }
-  .cert-card { background: var(--card); border: 1px solid var(--border); padding: 1.75rem 1.25rem; text-align: center; transition: border-color 0.3s, transform 0.3s; }
-  .cert-card:hover { border-color: rgba(124,92,252,0.4); transform: translateY(-3px); }
-  .cert-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
-  .cert-name { font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.3rem; line-height: 1.3; }
-  .cert-org { font-size: 0.6rem; letter-spacing: 0.1em; color: var(--accent2); }
-
-  /* ── CONTACT ── */
-  #contact { border-top: 1px solid var(--border); background: var(--surface); text-align: center; }
-  .contact-inner { max-width: 600px; margin: 0 auto; }
-  .contact-headline { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem,5vw,4.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; margin-bottom: 1.5rem; }
-  .contact-headline .accent { color: var(--accent); }
-  .contact-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.8; margin-bottom: 3rem; }
-  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-  .contact-link { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.05em; transition: color 0.3s; border: 1px solid var(--border); padding: 0.75rem 1.25rem; }
-  .contact-link:hover { color: var(--accent); border-color: rgba(0,245,196,0.3); }
-  .contact-link .icon { font-size: 1rem; }
-
-  /* ── FOOTER ── */
-  footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); }
-
-  /* ── REVEAL ── */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* ── SVG ── */
-  .ring-1 { animation: rotate 20s linear infinite; transform-origin: 190px 190px; }
-  .ring-2 { animation: rotate 15s linear infinite reverse; transform-origin: 190px 190px; }
-  .ring-3 { animation: rotate 25s linear infinite; transform-origin: 190px 190px; }
-  .dot-pulse { animation: dotPulse 2s ease-in-out infinite; }
-  @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-  @keyframes dotPulse { 0%,100%{r:4;opacity:1} 50%{r:7;opacity:0.6} }
-
-  /* ════════════════════════════
-     RESPONSIVE
-  ════════════════════════════ */
-
-  /* ≤1100px */
-  @media (max-width: 1100px) {
-    nav { padding: 1.25rem 2.5rem; }
-    #hero { padding: 7rem 2.5rem 4rem; }
-    section { padding: 5rem 2.5rem; }
-    .skills-grid { grid-template-columns: repeat(2,1fr); }
-    .projects-grid { grid-template-columns: repeat(2,1fr); }
-    .certs-grid { grid-template-columns: repeat(3,1fr); }
-    .data-visual { width: 320px; height: 320px; }
-    .stat-pill.s2 { right: -10px; }
-  }
-
-  /* ≤900px — tablet */
-  @media (max-width: 900px) {
-    nav { padding: 1.25rem 2rem; }
-    .nav-links { display: none; }
-    .hamburger { display: flex; }
-
-    #hero {
-      grid-template-columns: 1fr;
-      padding: 7rem 2rem 4rem;
-      gap: 3rem; min-height: auto;
+  <style>
+    /* =========================================================================
+       BASE DESIGN TOKENS & SPATIAL ENVIRONMENT
+    ========================================================================= */
+    :root {
+      --bg-obsidian: #04060d;
+      --accent-cyan: #00f5d4;
+      --accent-violet: #7b61ff;
+      --accent-magenta: #ff2e93;
+      --accent-emerald: #10b981;
+      --glass-bg: rgba(8, 13, 25, 0.72);
+      --glass-bg-strong: rgba(7, 11, 22, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
     }
-    .hero-right { order: -1; }
-    .data-visual { width: 280px; height: 280px; }
-    .stat-pill { font-size: 0.6rem; padding: 0.6rem 0.9rem; }
-    .stat-pill .val { font-size: 1.1rem; }
-    .stat-pill.s1 { top: 0; right: -5px; }
-    .stat-pill.s2 { bottom: 40px; right: -15px; }
-    .stat-pill.s3 { bottom: 5px; left: 0; }
 
-    section { padding: 4rem 2rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .skills-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .timeline { grid-template-columns: 1fr; gap: 2rem; }
-    .certs-grid { grid-template-columns: repeat(3,1fr); }
-    footer { flex-direction: column; gap: 0.75rem; padding: 1.75rem 2rem; text-align: center; }
-  }
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* ≤600px — mobile */
-  @media (max-width: 600px) {
-    nav { padding: 1rem 1.25rem; }
+    /* Subtle Cyber-Grid Perspective Overlay */
+    .cyber-grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 245, 212, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(123, 97, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%);
+    }
 
-    #hero { padding: 6rem 1.25rem 3rem; gap: 2rem; }
-    .hero-tag { font-size: 0.6rem; padding: 0.35rem 0.75rem; margin-bottom: 1.25rem; }
-    .hero-desc { font-size: 0.78rem; margin-bottom: 1.75rem; }
-    .hero-ctas { gap: 0.75rem; }
-    .btn-primary, .btn-secondary { font-size: 0.7rem; padding: 0.8rem 1.5rem; }
+    /* Soft Vignette for Crisp Contrast Over 4D Engine */
+    .ambient-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 245, 212, 0.06), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(123, 97, 255, 0.07), transparent 45%),
+        radial-gradient(ellipse at center, transparent 48%, rgba(4, 6, 13, 0.78) 100%);
+    }
 
-    .data-visual { width: 220px; height: 220px; }
-    .stat-pill { display: none; }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04060d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f5d4, #7b61ff, #ff2e93);
+      border-radius: 999px;
+    }
 
-    section { padding: 3.5rem 1.25rem; }
-    .section-title { margin-bottom: 1.75rem; }
+    /* =========================================================================
+       SCROLL PROGRESS LASER BAR
+    ========================================================================= */
+    #scroll-laser {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 70;
+      background: linear-gradient(90deg, #00f5d4, #7b61ff, #ff2e93, #10b981);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.8), 0 0 24px rgba(123, 97, 255, 0.5);
+      transition: width 0.08s linear;
+    }
 
-    .about-text { font-size: 0.82rem; }
-    .stat-box { padding: 1.25rem 0.75rem; }
-    .stat-box .num { font-size: 2rem; }
+    /* =========================================================================
+       BOOT SEQUENCE OVERLAY (~0.9s)
+    ========================================================================= */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #091124 0%, #04060d 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+    }
+    #boot-screen.boot-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .boot-scanline {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 48%, rgba(0, 245, 212, 0.09) 50%, transparent 52%);
+      background-size: 100% 8px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
 
-    .skills-grid { grid-template-columns: 1fr; gap: 0.85rem; }
-    .skill-category { padding: 1.4rem; }
+    /* =========================================================================
+       CUSTOM MAGNETIC CURSOR (DESKTOP ONLY)
+    ========================================================================= */
+    @media (pointer: fine) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 90;
+        border-radius: 50%;
+        transform: translate3d(-100px, -100px, 0);
+        will-change: transform;
+      }
+      .custom-cursor-dot {
+        width: 7px;
+        height: 7px;
+        margin-left: -3.5px;
+        margin-top: -3.5px;
+        background: #00f5d4;
+        box-shadow: 0 0 12px #00f5d4;
+        transition: width 0.2s, height 0.2s, background-color 0.2s;
+      }
+      .custom-cursor-ring {
+        width: 36px;
+        height: 36px;
+        margin-left: -18px;
+        margin-top: -18px;
+        border: 1.5px solid rgba(0, 245, 212, 0.55);
+        box-shadow: 0 0 20px rgba(0, 245, 212, 0.16);
+        transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    margin 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 0.25s,
+                    background-color 0.25s;
+      }
+      body.cursor-hover .custom-cursor-ring {
+        width: 54px;
+        height: 54px;
+        margin-left: -27px;
+        margin-top: -27px;
+        border-color: rgba(123, 97, 255, 0.85);
+        background-color: rgba(0, 245, 212, 0.06);
+      }
+      body.cursor-hover .custom-cursor-dot {
+        background: #ff2e93;
+        box-shadow: 0 0 14px #ff2e93;
+      }
+    }
+    @media (pointer: coarse) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        display: none !important;
+      }
+    }
 
-    .projects-grid { gap: 1rem; }
-    .project-card { padding: 1.5rem 1.25rem; }
-    .project-title { font-size: 1rem; }
-    .project-num { font-size: 2rem; }
-    .project-desc { font-size: 0.74rem; }
+    /* =========================================================================
+       GLASSMORPHISM, 3D TILT & RADIAL SPOTLIGHT CARDS
+    ========================================================================= */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 45px -18px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
 
-    .certs-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .cert-card { padding: 1.25rem 0.9rem; }
-    .cert-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
-    .cert-name { font-size: 0.68rem; }
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      will-change: transform;
+    }
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--card-x, 50%) var(--card-y, 50%),
+        rgba(0, 245, 212, 0.14),
+        rgba(123, 97, 255, 0.06) 40%,
+        transparent 72%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+    .tilt-card:hover {
+      border-color: rgba(0, 245, 212, 0.35);
+      box-shadow:
+        0 24px 55px -20px rgba(0, 0, 0, 0.85),
+        0 0 32px -12px rgba(0, 245, 212, 0.22);
+    }
+    .tilt-card > * {
+      position: relative;
+      z-index: 2;
+    }
 
-    .contact-sub { font-size: 0.72rem; margin-bottom: 1.75rem; }
-    .contact-links { gap: 0.65rem; }
-    .contact-link { font-size: 0.68rem; padding: 0.65rem 0.9rem; }
+    /* Holographic Iridescent Foil Sheen (Certifications) */
+    .holo-foil {
+      position: relative;
+      background: linear-gradient(140deg, rgba(14, 21, 38, 0.85) 0%, rgba(8, 12, 24, 0.9) 100%);
+    }
+    .holo-foil::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(0, 245, 212, 0.24) 38%,
+        rgba(123, 97, 255, 0.28) 48%,
+        rgba(255, 46, 147, 0.24) 58%,
+        rgba(16, 185, 129, 0.2) 68%,
+        transparent 82%
+      );
+      background-size: 240% 240%;
+      background-position: var(--foil-x, 0%) var(--foil-y, 0%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .holo-foil:hover::after {
+      opacity: 0.9;
+    }
 
-    footer { padding: 1.5rem 1.25rem; font-size: 0.58rem; }
-  }
+    /* Luminous Gradient Hairline Text & Glows */
+    .text-kinetic-gradient {
+      background: linear-gradient(120deg, #ffffff 0%, #e0fff9 32%, #00f5d4 58%, #9b87ff 82%, #ff2e93 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerGradient 7s ease-in-out infinite;
+    }
+    @keyframes shimmerGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
 
-  /* ≤380px — very small */
-  @media (max-width: 380px) {
-    nav { padding: 0.9rem 1rem; }
-    .nav-logo { font-size: 1rem; }
-    #hero { padding: 5.5rem 1rem 2.5rem; }
-    section { padding: 3rem 1rem; }
-    .data-visual { width: 190px; height: 190px; }
-    .hero-ctas { flex-direction: column; }
-    .btn-primary, .btn-secondary { text-align: center; }
-    .certs-grid { grid-template-columns: 1fr; }
-    .contact-link { width: 100%; justify-content: center; }
-    .about-stats { grid-template-columns: 1fr 1fr; }
-  }
-</style>
+    .brand-underscore {
+      animation: blinkGlow 1.1s step-end infinite;
+      text-shadow: 0 0 12px #00f5d4, 0 0 24px rgba(0, 245, 212, 0.7);
+    }
+    @keyframes blinkGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav Active Link Indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #00f5d4, #7b61ff);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .nav-link.active {
+      color: #00f5d4;
+    }
+
+    /* Custom Range Slider for 4D W-Axis */
+    input[type="range"].hyper-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0, 245, 212, 0.3), rgba(123, 97, 255, 0.6), rgba(255, 46, 147, 0.5));
+      outline: none;
+    }
+    input[type="range"].hyper-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #00f5d4;
+      border: 2px solid #04060d;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.9);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].hyper-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    input[type="range"].hyper-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #00f5d4;
+      border: 2px solid #04060d;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.9);
+      cursor: pointer;
+    }
+
+    /* Orbiting Hero Badges Container */
+    .orbit-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: center;
+      will-change: transform, opacity;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Timeline Laser Beam */
+    .timeline-track {
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .timeline-beam {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, #00f5d4, #7b61ff, #ff2e93, #10b981);
+      box-shadow: 0 0 16px #00f5d4;
+      transition: height 0.15s ease-out;
+    }
+    @media (min-width: 1024px) {
+      .timeline-track {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Modal Entrance */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-backdrop .modal-dialog {
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+  </style>
 </head>
-<body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<body class="bg-obsidian text-slate-200 selection:bg-cyber/30 selection:text-white">
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">SS_</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Journey</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- Mobile Nav Overlay -->
-<div class="nav-overlay" id="navOverlay">
-  <a href="#about" class="mob-link">About</a>
-  <a href="#skills" class="mob-link">Skills</a>
-  <a href="#projects" class="mob-link">Projects</a>
-  <a href="#experience" class="mob-link">Journey</a>
-  <a href="#contact" class="mob-link">Contact</a>
-</div>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg-grid"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-left">
-    <div class="hero-tag">↳ Available for opportunities</div>
-    <h1>
-      SANDEEP<br>
-      <span class="line2">SWAMI</span>
-      <span class="line3">Junior Data Analyst · Solapur, IN</span>
-    </h1>
-    <p class="hero-desc">Transforming raw data into actionable intelligence. Specialized in Python, SQL, and Power BI — building dashboards and analytical systems that drive real decisions.</p>
-    <div class="hero-ctas">
-      <a href="#projects" class="btn-primary">View Projects →</a>
-      <a href="#contact" class="btn-secondary">Get In Touch</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="data-visual">
-      <svg viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="190" cy="190" r="170" stroke="rgba(0,245,196,0.1)" stroke-width="1" stroke-dasharray="4 6" class="ring-1"/>
-        <circle cx="190" cy="190" r="130" stroke="rgba(124,92,252,0.12)" stroke-width="1" stroke-dasharray="2 8" class="ring-2"/>
-        <circle cx="190" cy="190" r="90" stroke="rgba(0,245,196,0.15)" stroke-width="1.5" stroke-dasharray="6 4" class="ring-3"/>
-        <circle cx="190" cy="190" r="50" fill="rgba(0,245,196,0.04)" stroke="rgba(0,245,196,0.2)" stroke-width="1"/>
-        <text x="190" y="183" text-anchor="middle" font-family="Syne,sans-serif" font-size="11" font-weight="800" fill="#00f5c4" letter-spacing="2">DATA</text>
-        <text x="190" y="200" text-anchor="middle" font-family="Syne,sans-serif" font-size="11" font-weight="800" fill="#7c5cfc" letter-spacing="2">ANALYST</text>
-        <circle cx="190" cy="20" r="4" fill="#00f5c4" class="dot-pulse"/>
-        <circle cx="356" cy="100" r="3" fill="#7c5cfc" class="dot-pulse" style="animation-delay:0.5s"/>
-        <circle cx="356" cy="280" r="4" fill="#00f5c4" class="dot-pulse" style="animation-delay:1s"/>
-        <circle cx="190" cy="360" r="3" fill="#ff6b6b" class="dot-pulse" style="animation-delay:1.5s"/>
-        <circle cx="24" cy="280" r="4" fill="#7c5cfc" class="dot-pulse" style="animation-delay:2s"/>
-        <circle cx="24" cy="100" r="3" fill="#00f5c4" class="dot-pulse" style="animation-delay:0.8s"/>
-        <rect x="163" y="210" width="8" height="20" fill="rgba(0,245,196,0.5)" rx="1"/>
-        <rect x="174" y="205" width="8" height="25" fill="rgba(0,245,196,0.7)" rx="1"/>
-        <rect x="185" y="198" width="8" height="32" fill="rgba(0,245,196,0.9)" rx="1"/>
-        <rect x="196" y="202" width="8" height="28" fill="rgba(124,92,252,0.7)" rx="1"/>
-        <rect x="207" y="207" width="8" height="23" fill="rgba(124,92,252,0.5)" rx="1"/>
-        <line x1="60" y1="190" x2="130" y2="190" stroke="rgba(0,245,196,0.15)" stroke-width="1" stroke-dasharray="3 3"/>
-        <line x1="250" y1="190" x2="320" y2="190" stroke="rgba(0,245,196,0.15)" stroke-width="1" stroke-dasharray="3 3"/>
-        <line x1="190" y1="60" x2="190" y2="130" stroke="rgba(124,92,252,0.15)" stroke-width="1" stroke-dasharray="3 3"/>
-        <line x1="190" y1="250" x2="190" y2="320" stroke="rgba(124,92,252,0.15)" stroke-width="1" stroke-dasharray="3 3"/>
-        <text x="190" y="13" text-anchor="middle" font-family="Space Mono" font-size="7" fill="rgba(0,245,196,0.7)">Python</text>
-        <text x="362" y="100" font-family="Space Mono" font-size="7" fill="rgba(124,92,252,0.7)">SQL</text>
-        <text x="355" y="284" font-family="Space Mono" font-size="7" fill="rgba(0,245,196,0.7)">Power BI</text>
-        <text x="150" y="373" font-family="Space Mono" font-size="7" fill="rgba(255,107,107,0.7)">ETL</text>
-        <text x="6" y="284" font-family="Space Mono" font-size="7" fill="rgba(124,92,252,0.7)">DAX</text>
-        <text x="6" y="100" font-family="Space Mono" font-size="7" fill="rgba(0,245,196,0.7)">ML</text>
-      </svg>
-      <div class="stat-pill s1"><span class="val">7.65</span>CGPA · BE Computer Eng.</div>
-      <div class="stat-pill s2"><span class="val">3+</span>Projects Delivered</div>
-      <div class="stat-pill s3"><span class="val">4</span>Languages Spoken</div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label">// 01 — About</div>
-  <div class="section-title">Who I Am</div>
-  <div class="about-grid reveal">
-    <div class="about-text">
-      <p>I'm <strong>Sandeep Swami</strong>, a Computer Engineering graduate with a specialization in <strong>Data Science</strong> from Pune University, graduated in April 2025.</p>
-      <p>I'm a passionate and detail-oriented <strong>Junior Data Analyst</strong> with hands-on experience in <strong>Python, SQL, and Microsoft Power BI</strong>. I enjoy working with data — cleaning, transforming, and converting it into meaningful insights that support better decision-making.</p>
-      <p>During my academic journey and internship experience, I worked on multiple practical projects involving <strong>ETL, data modeling, dashboard development</strong>, and analytical problem-solving. You can explore detailed information about my work in the Projects section below.</p>
-      <p>My core strengths include <strong>data analysis, SQL querying, Power BI dashboard development</strong>, and analytical thinking. I continuously learn and explore emerging technologies in <strong>Artificial Intelligence and Machine Learning</strong>.</p>
-      <p>My long-term goal is to grow into a <strong>Data Scientist</strong>, combining technical expertise and business understanding to build impactful, data-driven solutions. Thank you for visiting — I look forward to opportunities where I can contribute, learn, and grow.</p>
-    </div>
-    <div class="about-stats">
-      <div class="stat-box"><span class="num">2025</span><span class="label">BE Graduate</span></div>
-      <div class="stat-box"><span class="num">7.65</span><span class="label">CGPA</span></div>
-      <div class="stat-box"><span class="num">5+</span><span class="label">Certifications</span></div>
-      <div class="stat-box"><span class="num">∞</span><span class="label">Curiosity Level</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-label">// 02 — Skills</div>
-  <div class="section-title">Technical Arsenal</div>
-  <div class="skills-grid">
-    <div class="skill-category reveal">
-      <div class="skill-icon">⌨️</div>
-      <div class="skill-cat-title">Programming & Databases</div>
-      <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Threading</span></div>
-    </div>
-    <div class="skill-category reveal" style="transition-delay:0.1s">
-      <div class="skill-icon">📊</div>
-      <div class="skill-cat-title">Analytics & BI</div>
-      <div class="skill-tags"><span class="skill-tag">Power BI</span><span class="skill-tag">Data Analysis</span><span class="skill-tag">ETL</span><span class="skill-tag">Data Modeling</span><span class="skill-tag">KPI Reporting</span><span class="skill-tag">Dashboard Dev</span></div>
-    </div>
-    <div class="skill-category reveal" style="transition-delay:0.2s">
-      <div class="skill-icon">🔄</div>
-      <div class="skill-cat-title">Data Processing</div>
-      <div class="skill-tags"><span class="skill-tag">Data Cleaning</span><span class="skill-tag">Data Transformation</span><span class="skill-tag">EDA</span><span class="skill-tag">Insight Generation</span></div>
-    </div>
-    <div class="skill-category reveal" style="transition-delay:0.3s">
-      <div class="skill-icon">🛠️</div>
-      <div class="skill-cat-title">Tools & Platforms</div>
-      <div class="skill-tags"><span class="skill-tag">Power Query</span><span class="skill-tag">DAX</span><span class="skill-tag">GitHub</span><span class="skill-tag">Jupyter Notebook</span><span class="skill-tag">Kaggle</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">// 03 — Projects</div>
-  <div class="section-title">Selected Work</div>
-  <div class="projects-grid">
-    <div class="project-card reveal">
-      <div class="project-num">01</div>
-      <div class="project-badge">AI · Safety · ML</div>
-      <div class="project-title">AI for Bharat — Women Safety Prediction System</div>
-      <div class="project-desc">End-to-end AI-based safety prediction system using location data, historical incident patterns, and environmental cues to classify areas as Safe or Unsafe. Features real-time alerts and an interactive map interface built with prompt engineering and AI tools.</div>
-      <div class="project-tech"><span class="tech-chip">Python</span><span class="tech-chip">AI/ML</span><span class="tech-chip">Prompt Engineering</span><span class="tech-chip">Geospatial Data</span><span class="tech-chip">Classification</span></div>
-    </div>
-    <div class="project-card reveal" style="transition-delay:0.15s">
-      <div class="project-num">02</div>
-      <div class="project-badge">Power BI · ETL · DAX</div>
-      <div class="project-title">Insurance Risk & Claims Analysis Dashboard</div>
-      <div class="project-desc">Full end-to-end Power BI dashboard with ETL pipelines and data modeling via Power Query and DAX. Analyzes insurance risk, claims data, and policyholder demographics. Exposes high-risk segments and regional trends through interactive KPI visualizations.</div>
-      <div class="project-tech"><span class="tech-chip">Power BI</span><span class="tech-chip">Power Query</span><span class="tech-chip">DAX</span><span class="tech-chip">ETL</span><span class="tech-chip">Data Modeling</span></div>
-    </div>
-    <div class="project-card reveal" style="transition-delay:0.3s">
-      <div class="project-num">03</div>
-      <div class="project-badge">Python · EDA</div>
-      <div class="project-title">Car Price Analysis</div>
-      <div class="project-desc">Data cleaning and exploratory analysis of car pricing datasets using Pandas. Structured raw data for insight generation and reporting, applying analytical thinking to identify pricing patterns and key features influencing car market valuations.</div>
-      <div class="project-tech"><span class="tech-chip">Python</span><span class="tech-chip">Pandas</span><span class="tech-chip">EDA</span><span class="tech-chip">Data Cleaning</span><span class="tech-chip">Jupyter</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE & EDUCATION -->
-<section id="experience">
-  <div class="section-label">// 04 — Journey</div>
-  <div class="section-title">Experience & Education</div>
-  <div class="timeline reveal">
-    <div>
-      <div class="timeline-col-title">💼 Work Experience</div>
-      <div class="timeline-item">
-        <div class="tl-date">Dec 2023 – Jan 2024</div>
-        <div class="tl-title">AI/ML Programming Intern</div>
-        <div class="tl-org">InternPe · Remote</div>
-        <div class="tl-desc">Applied Python and Pandas for data cleaning and preparation. Worked with structured datasets to support analytical workflows. Strengthened understanding of data analysis and problem-solving techniques.</div>
+  <!-- =========================================================================
+       FAST HOLOGRAPHIC BOOT SEQUENCE (~0.9s)
+  ========================================================================= -->
+  <div id="boot-screen" aria-hidden="true">
+    <div class="boot-scanline"></div>
+    <div class="relative z-10 flex flex-col items-center px-6 text-center">
+      <div class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white mb-4">
+        SS<span class="text-cyber brand-underscore">_</span>
       </div>
-    </div>
-    <div>
-      <div class="timeline-col-title">🎓 Education</div>
-      <div class="timeline-item">
-        <div class="tl-date">2021 – 2025</div>
-        <div class="tl-title">BE Computer Engineering</div>
-        <div class="tl-org">SKN Sinhgad Institute · Pune University · CGPA: 7.65</div>
-        <div class="tl-desc">Data Science Specialization. First Class graduate.</div>
+      <div class="font-mono text-xs sm:text-sm tracking-[0.22em] text-cyber uppercase mb-5">
+        INITIALIZING 4D ANALYTICS ENGINE // SS_
       </div>
-      <div class="timeline-item">
-        <div class="tl-date">2019 – 2021</div>
-        <div class="tl-title">12th (HSC) — Science</div>
-        <div class="tl-org">S.E.S Jr. College, Solapur · 78.67%</div>
-        <div class="tl-desc">Completed Higher Secondary Certificate in Science stream.</div>
+      <div class="w-60 sm:w-72 h-1.5 bg-white/10 rounded-full overflow-hidden border border-white/10">
+        <div id="boot-bar" class="h-full w-0 bg-gradient-to-r from-cyber via-violet to-magenta rounded-full transition-all duration-150"></div>
       </div>
-      <div class="timeline-item">
-        <div class="tl-date">2018 – 2019</div>
-        <div class="tl-title">10th (SSC)</div>
-        <div class="tl-org">HDHS, Solapur · 60.60%</div>
-        <div class="tl-desc">Secondary School Certificate with General Studies.</div>
+      <div id="boot-percent" class="mt-3 font-mono text-[11px] text-slate-400">
+        MATRIX_4D :: 00%
       </div>
     </div>
   </div>
-</section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="section-label">// 05 — Credentials</div>
-  <div class="section-title">Certifications</div>
-  <div class="certs-grid reveal">
-    <div class="cert-card"><div class="cert-icon">🤝</div><div class="cert-name">Soft Skills Training</div><div class="cert-org">Rubicon</div></div>
-    <div class="cert-card"><div class="cert-icon">📈</div><div class="cert-name">Data Analytics & Visualization Job Simulation</div><div class="cert-org">Forage</div></div>
-    <div class="cert-card"><div class="cert-icon">🐍</div><div class="cert-name">Python</div><div class="cert-org">Kaggle</div></div>
-    <div class="cert-card"><div class="cert-icon">📊</div><div class="cert-name">Power BI</div><div class="cert-org">Udemy</div></div>
-    <div class="cert-card"><div class="cert-icon">🧠</div><div class="cert-name">Analytics Framework for Beginners</div><div class="cert-org">AlmaBetter</div></div>
-  </div>
-</section>
+  <!-- Top Neon Scroll Progress Laser -->
+  <div id="scroll-laser"></div>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="section-label">// 06 — Contact</div>
-    <div class="contact-headline reveal">LET'S BUILD<br><span class="accent">SOMETHING</span><br>GREAT.</div>
-    <p class="contact-sub reveal">Open to junior data analyst roles, freelance projects, and collaborations.<br>Data is better when shared — let's talk.</p>
-    <div class="contact-links reveal">
-      <a href="mailto:sandeepswamiyou@gmail.com" class="contact-link"><span class="icon">✉️</span> sandeepswamiyou@gmail.com</a>
-      <a href="tel:+918080081267" class="contact-link"><span class="icon">📞</span> +91 8080081267</a>
-      <a href="https://www.linkedin.com/in/6581-sandeep-swami" target="_blank" class="contact-link"><span class="icon">🔗</span> LinkedIn</a>
-      <a href="https://github.com/6581Sandeep" target="_blank" class="contact-link"><span class="icon">💻</span> GitHub</a>
-      <a href="https://codeforces.com/profile/sandeep_swami" target="_blank" class="contact-link"><span class="icon">⚡</span> Codeforces</a>
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+  <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+  <!-- =========================================================================
+       FULL-SCREEN HIGH-DPI 4D / 3D SPATIAL CANVAS ENGINE
+  ========================================================================= -->
+  <canvas id="spatial-bg" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+  <div class="cyber-grid-overlay"></div>
+  <div class="ambient-vignette"></div>
+
+  <!-- =========================================================================
+       STICKY GLASSMORPHIC NAVBAR
+  ========================================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <nav class="glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between border border-white/10">
+        <!-- Brand Monogram -->
+        <a href="#hero" class="flex items-center gap-2.5 group interactive-el" aria-label="Sandeep Swami Home">
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+            SS<span class="text-cyber brand-underscore">_</span>
+          </span>
+          <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-cyber/10 text-cyber border border-cyber/25">
+            4D.PORTFOLIO
+          </span>
+        </a>
+
+        <!-- Desktop Scroll-Spy Links -->
+        <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-300">
+          <li><a href="#about" class="nav-link py-1 transition-colors hover:text-white interactive-el" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link py-1 transition-colors hover:text-white interactive-el" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link py-1 transition-colors hover:text-white interactive-el" data-section="projects">Projects</a></li>
+          <li><a href="#journey" class="nav-link py-1 transition-colors hover:text-white interactive-el" data-section="journey">Journey</a></li>
+          <li><a href="#credentials" class="nav-link py-1 transition-colors hover:text-white interactive-el" data-section="credentials">Credentials</a></li>
+          <li><a href="#contact" class="nav-link py-1 transition-colors hover:text-white interactive-el" data-section="contact">Contact</a></li>
+        </ul>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="nav-4d-toggle"
+            type="button"
+            class="interactive-el flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-mono font-medium bg-white/5 hover:bg-cyber/15 text-cyber border border-cyber/30 transition-all"
+            title="Toggle 4D Hyper-Lab Controls"
+          >
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cyber"></span>
+            </span>
+            <span class="hidden sm:inline">4D Controls</span>
+            <span class="sm:hidden">4D</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden interactive-el p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-drawer" class="md:hidden hidden mt-2 glass-panel rounded-2xl p-4 border border-white/10">
+        <ul class="flex flex-col gap-1.5 text-sm font-medium">
+          <li><a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/10 text-slate-200">01 · About</a></li>
+          <li><a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/10 text-slate-200">02 · Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/10 text-slate-200">03 · Projects</a></li>
+          <li><a href="#journey" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/10 text-slate-200">04 · Journey</a></li>
+          <li><a href="#credentials" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/10 text-slate-200">05 · Credentials</a></li>
+          <li><a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/10 text-cyber">06 · Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT FLOW
+  ========================================================================= -->
+  <main class="relative z-10">
+
+    <!-- =======================================================================
+         HERO SECTION
+    ======================================================================= -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- Left Column: Identity & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Pulsing Availability Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-emeraldData/30 text-xs sm:text-sm font-mono text-emerald-300">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              <span>Available for opportunities · Solapur, IN</span>
+            </div>
+
+            <!-- Monumental Kinetic Heading -->
+            <div>
+              <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.28em] text-cyber/90 mb-2">
+                // DATA INTELLIGENCE &amp; SPATIAL ANALYTICS
+              </p>
+              <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[0.98] text-kinetic-gradient">
+                SANDEEP<br class="sm:hidden" /> SWAMI
+              </h1>
+            </div>
+
+            <!-- Animated Typing / Cycling Subtitle -->
+            <div class="flex items-center gap-2 font-mono text-lg sm:text-2xl text-white min-h-[2.25rem]">
+              <span class="text-violet font-bold">&gt;_</span>
+              <span id="typing-role" class="text-slate-100 font-semibold">Junior Data Analyst</span>
+              <span class="inline-block w-2.5 h-6 bg-cyber animate-pulse rounded-sm"></span>
+            </div>
+
+            <!-- Bio Summary -->
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Transforming raw data into actionable intelligence. Specialized in
+              <span class="text-cyber font-medium">Python</span>,
+              <span class="text-violet-300 font-medium">SQL</span>, and
+              <span class="text-pink-300 font-medium">Power BI</span> — building dashboards and analytical systems that drive real decisions.
+            </p>
+
+            <!-- Magnetic CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#projects"
+                class="magnetic-btn interactive-el group inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl font-display font-semibold text-sm sm:text-base text-obsidian bg-gradient-to-r from-cyber via-teal-300 to-emerald-300 shadow-[0_0_30px_rgba(0,245,212,0.35)] hover:shadow-[0_0_45px_rgba(0,245,212,0.6)] transition-all duration-300"
+              >
+                <span>View Projects</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </a>
+              <a
+                href="#contact"
+                class="magnetic-btn interactive-el inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl font-display font-semibold text-sm sm:text-base text-white glass-panel border border-white/15 hover:border-cyber/50 hover:bg-white/10 transition-all duration-300"
+              >
+                <span>Get In Touch</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 4D Tesseract Showcase Stage -->
+          <div class="lg:col-span-5">
+            <div
+              id="hero-4d-stage"
+              class="relative w-full aspect-square max-w-[440px] mx-auto rounded-3xl glass-panel border border-cyber/25 overflow-hidden cursor-grab active:cursor-grabbing select-none touch-none group"
+              title="Drag to rotate the 4D geometry in real time"
+            >
+              <!-- Corner Reticle Accents -->
+              <div class="absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-cyber/70 rounded-tl-md pointer-events-none"></div>
+              <div class="absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-violet/70 rounded-tr-md pointer-events-none"></div>
+              <div class="absolute bottom-3.5 left-3.5 w-5 h-5 border-b-2 border-l-2 border-magenta/70 rounded-bl-md pointer-events-none"></div>
+              <div class="absolute bottom-3.5 right-3.5 w-5 h-5 border-b-2 border-r-2 border-emeraldData/70 rounded-br-md pointer-events-none"></div>
+
+              <!-- Top Live Coordinate Telemetry -->
+              <div class="absolute top-4 inset-x-5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] pointer-events-none z-20">
+                <span class="flex items-center gap-1.5 text-cyber">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyber animate-pulse"></span>
+                  <span id="stage-dim-label">DIM: 4D // W-AXIS ACTIVE</span>
+                </span>
+                <span id="stage-fps" class="text-slate-400">60 FPS</span>
+              </div>
+
+              <!-- Dedicated Synchronized Hero 4D Preview Canvas (Crisp Foreground Projection) -->
+              <canvas id="hero-4d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+              <!-- Floating Orbiting 3D Tech Badges -->
+              <div id="orbit-badges-layer" class="absolute inset-0 pointer-events-none z-20">
+                <div class="orbit-badge px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-obsidian/85 text-cyber border border-cyber/40 shadow-[0_0_16px_rgba(0,245,212,0.28)]" data-orbit="0">Python</div>
+                <div class="orbit-badge px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-obsidian/85 text-violet-300 border border-violet/45 shadow-[0_0_16px_rgba(123,97,255,0.28)]" data-orbit="1">SQL</div>
+                <div class="orbit-badge px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-obsidian/85 text-amber-300 border border-amber-400/40 shadow-[0_0_16px_rgba(251,191,36,0.25)]" data-orbit="2">Power BI</div>
+                <div class="orbit-badge px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-obsidian/85 text-pink-300 border border-magenta/45 shadow-[0_0_16px_rgba(255,46,147,0.28)]" data-orbit="3">ETL</div>
+                <div class="orbit-badge px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-obsidian/85 text-emerald-300 border border-emeraldData/45 shadow-[0_0_16px_rgba(16,185,129,0.28)]" data-orbit="4">DAX</div>
+                <div class="orbit-badge px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-obsidian/85 text-sky-300 border border-sky-400/45 shadow-[0_0_16px_rgba(56,189,248,0.28)]" data-orbit="5">ML</div>
+              </div>
+
+              <!-- Bottom Interactive Telemetry Footer -->
+              <div class="absolute bottom-4 inset-x-5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-slate-400 pointer-events-none z-20">
+                <span id="stage-telemetry">XW: 0.00 · W: +0.00</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 group-hover:text-cyber transition-colors">
+                  DRAG TO ROTATE 4D
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom KPI Strip with Animated Counters -->
+        <div class="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-panel tilt-card rounded-2xl p-5 reveal-up">
+            <div class="font-mono text-[11px] text-cyber/80 uppercase tracking-wider mb-1">Academic Score</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-white">
+              <span class="counter" data-target="7.65" data-decimals="2">0.00</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">CGPA · BE Computer Eng.</div>
+          </div>
+
+          <div class="glass-panel tilt-card rounded-2xl p-5 reveal-up" style="transition-delay: 80ms;">
+            <div class="font-mono text-[11px] text-violet-300 uppercase tracking-wider mb-1">Analytics Builds</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-white">
+              <span class="counter" data-target="3" data-decimals="0" data-suffix="+">0+</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Projects Delivered</div>
+          </div>
+
+          <div class="glass-panel tilt-card rounded-2xl p-5 reveal-up" style="transition-delay: 160ms;">
+            <div class="font-mono text-[11px] text-pink-300 uppercase tracking-wider mb-1">Verified Proof</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-white">
+              <span class="counter" data-target="5" data-decimals="0" data-suffix="+">0+</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Certifications</div>
+          </div>
+
+          <div class="glass-panel tilt-card rounded-2xl p-5 reveal-up" style="transition-delay: 240ms;">
+            <div class="font-mono text-[11px] text-emerald-300 uppercase tracking-wider mb-1">Communication</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-white">
+              <span class="counter" data-target="4" data-decimals="0">0</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Languages Spoken</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         // 01 — ABOUT ("Who I Am")
+    ======================================================================= -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="mb-12 reveal-up">
+          <span class="font-mono text-xs sm:text-sm text-cyber tracking-[0.25em] uppercase">// 01 — ABOUT</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+            Who I <span class="text-kinetic-gradient">Am</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Narrative Glass Card -->
+          <div class="lg:col-span-7 glass-panel tilt-card rounded-3xl p-7 sm:p-9 space-y-5 reveal-up">
+            <div class="inline-flex items-center gap-2 font-mono text-xs text-cyber bg-cyber/10 border border-cyber/25 px-3 py-1 rounded-full">
+              <span>PROFILE.JSON</span>
+              <span class="text-slate-400">· PUNE UNIVERSITY '25</span>
+            </div>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+              I am a <span class="text-white font-semibold">Computer Engineering graduate</span> with a
+              <span class="text-cyber font-medium">Data Science specialization</span> from Pune University (April 2025).
+              As a passionate and detail-oriented <span class="text-white font-semibold">Junior Data Analyst</span>,
+              I thrive on turning messy, unstructured datasets into crisp, decision-ready narratives.
+            </p>
+            <p class="text-slate-300 text-base leading-relaxed">
+              My core toolkit revolves around <span class="text-cyber font-medium">Python</span>,
+              <span class="text-violet-300 font-medium">SQL</span>, and
+              <span class="text-amber-300 font-medium">Microsoft Power BI</span>, with hands-on experience designing
+              end-to-end <span class="text-white font-medium">ETL workflows</span>, robust data models, and executive KPI
+              dashboards that surface hidden business risks and opportunities.
+            </p>
+            <p class="text-slate-300 text-base leading-relaxed">
+              Beyond business intelligence, I actively explore <span class="text-pink-300 font-medium">Artificial Intelligence &amp; Machine Learning</span> — building predictive classification prototypes and applying prompt engineering — with a focused long-term goal to grow into a high-impact <span class="text-emerald-300 font-medium">Data Scientist</span>.
+            </p>
+
+            <div class="pt-3 flex flex-wrap gap-2.5">
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-300">📍 Solapur, Maharashtra, IN</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-300">🎓 First Class Graduate</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-300">🚀 Open to Remote &amp; On-Site</span>
+            </div>
+          </div>
+
+          <!-- 4 Interactive 3D-Tilt Metric Tiles -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between min-h-[168px] reveal-up">
+              <div class="w-10 h-10 rounded-xl bg-cyber/15 border border-cyber/30 flex items-center justify-center text-cyber">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-4xl font-bold text-white">
+                  <span class="counter" data-target="2025" data-decimals="0">0</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">BE Graduate</div>
+              </div>
+            </div>
+
+            <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between min-h-[168px] reveal-up" style="transition-delay: 80ms;">
+              <div class="w-10 h-10 rounded-xl bg-violet/15 border border-violet/35 flex items-center justify-center text-violet-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-4xl font-bold text-white">
+                  <span class="counter" data-target="7.65" data-decimals="2">0.00</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">CGPA</div>
+              </div>
+            </div>
+
+            <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between min-h-[168px] reveal-up" style="transition-delay: 160ms;">
+              <div class="w-10 h-10 rounded-xl bg-magenta/15 border border-magenta/35 flex items-center justify-center text-pink-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-4xl font-bold text-white">
+                  <span class="counter" data-target="5" data-decimals="0" data-suffix="+">0+</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">Certifications</div>
+              </div>
+            </div>
+
+            <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between min-h-[168px] reveal-up" style="transition-delay: 240ms;">
+              <div class="w-10 h-10 rounded-xl bg-emeraldData/15 border border-emeraldData/35 flex items-center justify-center text-emerald-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-4xl font-bold text-cyber">∞</div>
+                <div class="font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">Curiosity Level</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         // 02 — SKILLS ("Technical Arsenal")
+    ======================================================================= -->
+    <section id="skills" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs sm:text-sm text-violet-300 tracking-[0.25em] uppercase">// 02 — SKILLS</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Technical <span class="text-kinetic-gradient">Arsenal</span>
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-slate-400">
+            MOVE OR DRAG OVER SPHERE · CLICK ANY NODE TO HIGHLIGHT
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Interactive 3D Rotating Skill Tag Sphere -->
+          <div class="lg:col-span-5 reveal-up">
+            <div
+              id="skill-sphere-container"
+              class="relative w-full aspect-square max-w-[430px] mx-auto glass-panel rounded-3xl border border-violet/30 overflow-hidden select-none touch-none"
+            >
+              <div class="absolute top-4 left-5 font-mono text-[10px] text-violet-300 uppercase tracking-widest pointer-events-none z-20">
+                3D SKILL MATRIX // 20 NODES
+              </div>
+              <div id="sphere-active-label" class="absolute bottom-4 inset-x-5 text-center font-mono text-[11px] text-cyber pointer-events-none z-20">
+                HOVER OR DRAG SPHERE TO SPIN
+              </div>
+              <!-- Dynamic 3D Projected Skill Tags -->
+              <div id="skill-sphere-stage" class="relative w-full h-full"></div>
+            </div>
+          </div>
+
+          <!-- 4 Glowing 3D-Tilt Skill Category Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Category 1 -->
+            <div class="glass-panel tilt-card rounded-3xl p-6 reveal-up skill-cat-card" data-category="programming">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-cyber uppercase tracking-wider">01 · Core Stack</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-cyber shadow-[0_0_10px_#00f5d4]"></span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-4">Programming &amp; Databases</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-cyber/10 text-cyber border border-cyber/25">Python</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-cyber/10 text-cyber border border-cyber/25">SQL</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Pandas</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">NumPy</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Threading</span>
+              </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="glass-panel tilt-card rounded-3xl p-6 reveal-up skill-cat-card" data-category="analytics" style="transition-delay: 80ms;">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-violet-300 uppercase tracking-wider">02 · Business Intel</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-violet shadow-[0_0_10px_#7b61ff]"></span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-4">Analytics &amp; BI</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-violet/15 text-violet-200 border border-violet/35">Power BI</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Data Analysis</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-violet/15 text-violet-200 border border-violet/35">ETL</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Data Modeling</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">KPI Reporting</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Dashboard Dev</span>
+              </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="glass-panel tilt-card rounded-3xl p-6 reveal-up skill-cat-card" data-category="processing" style="transition-delay: 140ms;">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-pink-300 uppercase tracking-wider">03 · Pipeline Craft</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-magenta shadow-[0_0_10px_#ff2e93]"></span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-4">Data Processing</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-magenta/15 text-pink-200 border border-magenta/35">Data Cleaning</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Data Transformation</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-magenta/15 text-pink-200 border border-magenta/35">EDA</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Insight Generation</span>
+              </div>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="glass-panel tilt-card rounded-3xl p-6 reveal-up skill-cat-card" data-category="tools" style="transition-delay: 200ms;">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-emerald-300 uppercase tracking-wider">04 · Ecosystem</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldData shadow-[0_0_10px_#10b981]"></span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-4">Tools &amp; Platforms</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-emeraldData/15 text-emerald-200 border border-emeraldData/35">Power Query</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-emeraldData/15 text-emerald-200 border border-emeraldData/35">DAX</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">GitHub</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Jupyter Notebook</span>
+                <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Kaggle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         // 03 — PROJECTS ("Selected Work")
+    ======================================================================= -->
+    <section id="projects" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs sm:text-sm text-pink-300 tracking-[0.25em] uppercase">// 03 — PROJECTS</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Selected <span class="text-kinetic-gradient">Work</span>
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-slate-400">
+            LIVE TELEMETRY PREVIEWS · CLICK ANY PROJECT FOR DEEP-DIVE
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <!-- Project 01 -->
+          <article
+            class="project-card glass-panel tilt-card rounded-3xl flex flex-col cursor-pointer interactive-el reveal-up group"
+            data-project="0"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect AI for Bharat Women Safety Prediction System"
+          >
+            <!-- Live Animated Geospatial Radar/Heatmap Canvas -->
+            <div class="relative h-52 w-full bg-obsidian/90 border-b border-white/10 overflow-hidden rounded-t-3xl">
+              <canvas id="proj-canvas-0" class="w-full h-full block"></canvas>
+              <div class="absolute top-3.5 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-cyber/35 font-mono text-[10px] text-cyber">
+                  01 · AI · SAFETY · ML
+                </span>
+              </div>
+              <div class="absolute bottom-3 right-3.5 px-2.5 py-1 rounded-lg bg-obsidian/80 border border-white/15 font-mono text-[10px] text-slate-300 group-hover:text-cyber group-hover:border-cyber/40 transition-colors">
+                INSPECT ↗
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white group-hover:text-cyber transition-colors leading-snug">
+                  AI for Bharat — Women Safety Prediction System
+                </h3>
+                <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                  End-to-end AI-based safety prediction system using location data, historical incident patterns, and environmental cues to classify areas as Safe or Unsafe. Features real-time alerts and an interactive map interface built with prompt engineering and AI tools.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-cyber border border-cyber/20">Python</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">AI/ML</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Prompt Engineering</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Geospatial Data</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Classification</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article
+            class="project-card glass-panel tilt-card rounded-3xl flex flex-col cursor-pointer interactive-el reveal-up group"
+            data-project="1"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Insurance Risk and Claims Analysis Dashboard"
+            style="transition-delay: 100ms;"
+          >
+            <!-- Live Animated Multi-Bar KPI & Risk Sparkline Canvas -->
+            <div class="relative h-52 w-full bg-obsidian/90 border-b border-white/10 overflow-hidden rounded-t-3xl">
+              <canvas id="proj-canvas-1" class="w-full h-full block"></canvas>
+              <div class="absolute top-3.5 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-violet/45 font-mono text-[10px] text-violet-300">
+                  02 · POWER BI · ETL · DAX
+                </span>
+              </div>
+              <div class="absolute bottom-3 right-3.5 px-2.5 py-1 rounded-lg bg-obsidian/80 border border-white/15 font-mono text-[10px] text-slate-300 group-hover:text-violet-300 group-hover:border-violet/45 transition-colors">
+                INSPECT ↗
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white group-hover:text-violet-300 transition-colors leading-snug">
+                  Insurance Risk &amp; Claims Analysis Dashboard
+                </h3>
+                <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                  Full end-to-end Power BI dashboard with ETL pipelines and data modeling via Power Query and DAX. Analyzes insurance risk, claims data, and policyholder demographics. Exposes high-risk segments and regional trends through interactive KPI visualizations.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-violet-300 border border-violet/25">Power BI</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Power Query</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">DAX</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">ETL</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Data Modeling</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article
+            class="project-card glass-panel tilt-card rounded-3xl flex flex-col cursor-pointer interactive-el reveal-up group"
+            data-project="2"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Car Price Analysis Project"
+            style="transition-delay: 200ms;"
+          >
+            <!-- Live Animated Scatter-Plot & Regression Curve Canvas -->
+            <div class="relative h-52 w-full bg-obsidian/90 border-b border-white/10 overflow-hidden rounded-t-3xl">
+              <canvas id="proj-canvas-2" class="w-full h-full block"></canvas>
+              <div class="absolute top-3.5 left-4 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-magenta/45 font-mono text-[10px] text-pink-300">
+                  03 · PYTHON · EDA
+                </span>
+              </div>
+              <div class="absolute bottom-3 right-3.5 px-2.5 py-1 rounded-lg bg-obsidian/80 border border-white/15 font-mono text-[10px] text-slate-300 group-hover:text-pink-300 group-hover:border-magenta/45 transition-colors">
+                INSPECT ↗
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white group-hover:text-pink-300 transition-colors leading-snug">
+                  Car Price Analysis
+                </h3>
+                <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                  Data cleaning and exploratory analysis of car pricing datasets using Pandas. Structured raw data for insight generation and reporting, applying analytical thinking to identify pricing patterns and key features influencing car market valuations.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-pink-300 border border-magenta/25">Python</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Pandas</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">EDA</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Data Cleaning</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Jupyter</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         // 04 — JOURNEY ("Experience & Education")
+    ======================================================================= -->
+    <section id="journey" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10 reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs sm:text-sm text-emerald-300 tracking-[0.25em] uppercase">// 04 — JOURNEY</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Experience &amp; <span class="text-kinetic-gradient">Education</span>
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="inline-flex p-1.5 rounded-2xl glass-panel border border-white/10 self-start">
+            <button type="button" class="journey-tab interactive-el px-4 py-2 rounded-xl text-xs font-mono font-medium bg-cyber/20 text-cyber border border-cyber/30 transition-all" data-filter="all">
+              All
+            </button>
+            <button type="button" class="journey-tab interactive-el px-4 py-2 rounded-xl text-xs font-mono font-medium text-slate-400 hover:text-white transition-all" data-filter="experience">
+              Work Experience
+            </button>
+            <button type="button" class="journey-tab interactive-el px-4 py-2 rounded-xl text-xs font-mono font-medium text-slate-400 hover:text-white transition-all" data-filter="education">
+              Education
+            </button>
+          </div>
+        </div>
+
+        <!-- Vertical Laser Timeline -->
+        <div id="timeline-wrapper" class="relative pl-12 lg:pl-0 space-y-8">
+          <div class="timeline-track">
+            <div id="timeline-beam" class="timeline-beam"></div>
+          </div>
+
+          <!-- Item 1: Work Experience -->
+          <div class="timeline-item relative lg:grid lg:grid-cols-2 lg:gap-12 items-center reveal-up" data-type="experience">
+            <!-- Glowing Node -->
+            <div class="absolute -left-[37px] lg:left-1/2 lg:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-cyber ring-4 ring-obsidian shadow-[0_0_16px_#00f5d4] z-10"></div>
+
+            <div class="lg:text-right lg:pr-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber/15 border border-cyber/35 font-mono text-xs text-cyber mb-3">
+                WORK EXPERIENCE · DEC 2023 – JAN 2024
+              </span>
+              <div class="glass-panel tilt-card rounded-3xl p-6 text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-xl font-bold text-white">AI/ML Programming Intern</h3>
+                  <span class="font-mono text-xs text-cyber">InternPe · Remote</span>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Applied Python and Pandas for data cleaning and preparation. Worked with structured datasets to support analytical workflows. Strengthened understanding of data analysis and problem-solving techniques.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-slate-300">Python</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-slate-300">Pandas</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-slate-300">Data Cleaning</span>
+                </div>
+              </div>
+            </div>
+            <div class="hidden lg:block"></div>
+          </div>
+
+          <!-- Item 2: BE Computer Engineering -->
+          <div class="timeline-item relative lg:grid lg:grid-cols-2 lg:gap-12 items-center reveal-up" data-type="education">
+            <div class="absolute -left-[37px] lg:left-1/2 lg:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-violet ring-4 ring-obsidian shadow-[0_0_16px_#7b61ff] z-10"></div>
+            <div class="hidden lg:block"></div>
+
+            <div class="lg:pl-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet/15 border border-violet/35 font-mono text-xs text-violet-300 mb-3">
+                EDUCATION · 2021 – 2025
+              </span>
+              <div class="glass-panel tilt-card rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-xl font-bold text-white">BE Computer Engineering</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-violet/20 border border-violet/40 font-mono text-xs text-violet-200">CGPA: 7.65</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 mb-3">SKN Sinhgad Institute · Pune University</div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Data Science Specialization. First Class graduate. Built a solid foundation in algorithms, database systems, statistical analysis, and real-world analytics engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: 12th HSC -->
+          <div class="timeline-item relative lg:grid lg:grid-cols-2 lg:gap-12 items-center reveal-up" data-type="education">
+            <div class="absolute -left-[37px] lg:left-1/2 lg:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-magenta ring-4 ring-obsidian shadow-[0_0_16px_#ff2e93] z-10"></div>
+
+            <div class="lg:text-right lg:pr-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-magenta/15 border border-magenta/35 font-mono text-xs text-pink-300 mb-3">
+                EDUCATION · 2019 – 2021
+              </span>
+              <div class="glass-panel tilt-card rounded-3xl p-6 text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-xl font-bold text-white">12th (HSC) — Science</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-magenta/20 border border-magenta/40 font-mono text-xs text-pink-200">78.67%</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400">S.E.S Jr. College, Solapur</div>
+              </div>
+            </div>
+            <div class="hidden lg:block"></div>
+          </div>
+
+          <!-- Item 4: 10th SSC -->
+          <div class="timeline-item relative lg:grid lg:grid-cols-2 lg:gap-12 items-center reveal-up" data-type="education">
+            <div class="absolute -left-[37px] lg:left-1/2 lg:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-emeraldData ring-4 ring-obsidian shadow-[0_0_16px_#10b981] z-10"></div>
+            <div class="hidden lg:block"></div>
+
+            <div class="lg:pl-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldData/15 border border-emeraldData/35 font-mono text-xs text-emerald-300 mb-3">
+                EDUCATION · 2018 – 2019
+              </span>
+              <div class="glass-panel tilt-card rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-xl font-bold text-white">10th (SSC)</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-emeraldData/20 border border-emeraldData/40 font-mono text-xs text-emerald-200">60.60%</span>
+                </div>
+                <div class="font-mono text-xs text-slate-400">HDHS, Solapur</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         // 05 — CREDENTIALS ("Certifications")
+    ======================================================================= -->
+    <section id="credentials" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 reveal-up">
+          <span class="font-mono text-xs sm:text-sm text-cyber tracking-[0.25em] uppercase">// 05 — CREDENTIALS</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+            Verified <span class="text-kinetic-gradient">Certifications</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cert 1 -->
+          <div class="glass-panel tilt-card holo-foil rounded-3xl p-6 flex flex-col justify-between min-h-[190px] reveal-up">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-cyber/15 border border-cyber/30 flex items-center justify-center text-cyber font-mono font-bold text-sm">
+                01
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                VERIFIED
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Soft Skills Training</h3>
+              <p class="font-mono text-xs text-cyber mt-2">Issuer · Rubicon</p>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="glass-panel tilt-card holo-foil rounded-3xl p-6 flex flex-col justify-between min-h-[190px] reveal-up" style="transition-delay: 70ms;">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-violet/15 border border-violet/35 flex items-center justify-center text-violet-300 font-mono font-bold text-sm">
+                02
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                SIMULATION
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Data Analytics &amp; Visualization Job Simulation</h3>
+              <p class="font-mono text-xs text-violet-300 mt-2">Issuer · Forage</p>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="glass-panel tilt-card holo-foil rounded-3xl p-6 flex flex-col justify-between min-h-[190px] reveal-up" style="transition-delay: 140ms;">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-sky-400/15 border border-sky-400/35 flex items-center justify-center text-sky-300 font-mono font-bold text-sm">
+                03
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                PROGRAMMING
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Python</h3>
+              <p class="font-mono text-xs text-sky-300 mt-2">Issuer · Kaggle</p>
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="glass-panel tilt-card holo-foil rounded-3xl p-6 flex flex-col justify-between min-h-[190px] reveal-up" style="transition-delay: 210ms;">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 font-mono font-bold text-sm">
+                04
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                BI SUITE
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-display text-lg font-bold text-white leading-snug">Power BI</h3>
+              <p class="font-mono text-xs text-amber-300 mt-2">Issuer · Udemy</p>
+            </div>
+          </div>
+
+          <!-- Cert 5 -->
+          <div class="glass-panel tilt-card holo-foil rounded-3xl p-6 flex flex-col justify-between min-h-[190px] sm:col-span-2 lg:col-span-2 reveal-up" style="transition-delay: 280ms;">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-emeraldData/15 border border-emeraldData/35 flex items-center justify-center text-emerald-300 font-mono font-bold text-sm">
+                05
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                FRAMEWORK
+              </span>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug">Analytics Framework for Beginners</h3>
+                <p class="font-mono text-xs text-emerald-300 mt-2">Issuer · AlmaBetter</p>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">HOVER FOR HOLOGRAPHIC FOIL SHEEN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         // 06 — CONTACT ("LET'S BUILD SOMETHING GREAT.")
+    ======================================================================= -->
+    <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+          <span class="font-mono text-xs sm:text-sm text-cyber tracking-[0.25em] uppercase">// 06 — CONTACT</span>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white mt-3 tracking-tight">
+            LET'S BUILD SOMETHING <span class="text-kinetic-gradient">GREAT.</span>
+          </h2>
+          <p class="mt-4 text-slate-300 text-base sm:text-lg">
+            Open to junior data analyst roles, freelance projects, and collaborations. Data is better when shared — let's talk.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Direct Contact & Social Portals -->
+          <div class="lg:col-span-6 space-y-5 reveal-up">
+            <!-- Email Card -->
+            <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="min-w-0">
+                <div class="font-mono text-[11px] text-cyber uppercase tracking-widest mb-1">Direct Email</div>
+                <a href="mailto:sandeepswamiyou@gmail.com" class="interactive-el font-display text-lg sm:text-xl font-semibold text-white hover:text-cyber transition-colors break-all">
+                  sandeepswamiyou@gmail.com
+                </a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn interactive-el shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyber/15 hover:bg-cyber/25 text-cyber border border-cyber/30 font-mono text-xs transition-all"
+                data-copy="sandeepswamiyou@gmail.com"
+                data-label="Email address"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="font-mono text-[11px] text-violet-300 uppercase tracking-widest mb-1">Direct Phone</div>
+                <a href="tel:+918080081267" class="interactive-el font-display text-lg sm:text-xl font-semibold text-white hover:text-violet-300 transition-colors">
+                  +91 8080081267
+                </a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn interactive-el shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-violet/15 hover:bg-violet/25 text-violet-200 border border-violet/35 font-mono text-xs transition-all"
+                data-copy="+91 8080081267"
+                data-label="Phone number"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <!-- Glowing Social Portals -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+              <a
+                href="https://www.linkedin.com/in/6581-sandeep-swami"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-panel tilt-card interactive-el rounded-2xl p-5 flex flex-col justify-between gap-4 group hover:border-sky-400/50"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 font-display font-bold text-sm">in</span>
+                  <span class="font-mono text-xs text-slate-400 group-hover:text-sky-300 transition-colors">↗</span>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-white">LinkedIn</div>
+                  <div class="font-mono text-[11px] text-slate-400 truncate">6581-sandeep-swami</div>
+                </div>
+              </a>
+
+              <a
+                href="https://github.com/6581Sandeep"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-panel tilt-card interactive-el rounded-2xl p-5 flex flex-col justify-between gap-4 group hover:border-cyber/50"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </span>
+                  <span class="font-mono text-xs text-slate-400 group-hover:text-cyber transition-colors">↗</span>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-white">GitHub</div>
+                  <div class="font-mono text-[11px] text-slate-400 truncate">@6581Sandeep</div>
+                </div>
+              </a>
+
+              <a
+                href="https://codeforces.com/profile/sandeep_swami"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-panel tilt-card interactive-el rounded-2xl p-5 flex flex-col justify-between gap-4 group hover:border-magenta/50"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-9 h-9 rounded-xl bg-magenta/15 border border-magenta/35 flex items-center justify-center text-pink-300 font-mono font-bold text-xs">CF</span>
+                  <span class="font-mono text-xs text-slate-400 group-hover:text-pink-300 transition-colors">↗</span>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-white">Codeforces</div>
+                  <div class="font-mono text-[11px] text-slate-400 truncate">sandeep_swami</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Quick Message Composer -->
+          <div class="lg:col-span-6 reveal-up" style="transition-delay: 120ms;">
+            <form id="contact-form" class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5 border border-white/10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white">Quick Message Composer</h3>
+                  <p class="font-mono text-[11px] text-slate-400 mt-0.5">DIRECT TRANSMISSION TO SANDEEP SWAMI</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emeraldData/15 text-emerald-300 font-mono text-[10px] border border-emeraldData/30">
+                  ONLINE
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="msg-name" class="block font-mono text-xs text-slate-300 mb-1.5">Your Name</label>
+                  <input
+                    id="msg-name"
+                    type="text"
+                    required
+                    placeholder="e.g. Priya Sharma"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyber focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="msg-email" class="block font-mono text-xs text-slate-300 mb-1.5">Your Email</label>
+                  <input
+                    id="msg-email"
+                    type="email"
+                    required
+                    placeholder="name@company.com"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyber focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="msg-subject" class="block font-mono text-xs text-slate-300 mb-1.5">Opportunity / Topic</label>
+                <select
+                  id="msg-subject"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/10 focus:border-cyber focus:outline-none text-sm text-white transition-colors"
+                >
+                  <option value="Junior Data Analyst Role">Junior Data Analyst Role</option>
+                  <option value="Power BI / Dashboard Freelance Project">Power BI / Dashboard Freelance Project</option>
+                  <option value="Python / AI-ML Collaboration">Python / AI-ML Collaboration</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="msg-body" class="block font-mono text-xs text-slate-300 mb-1.5">Message</label>
+                <textarea
+                  id="msg-body"
+                  rows="4"
+                  required
+                  placeholder="Share details about your team, project, or dataset challenge..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyber focus:outline-none text-sm text-white placeholder-slate-500 resize-none transition-colors"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  id="submit-msg-btn"
+                  class="magnetic-btn interactive-el flex-1 px-6 py-3.5 rounded-xl font-display font-semibold text-sm text-obsidian bg-gradient-to-r from-cyber via-teal-300 to-emerald-300 shadow-[0_0_25px_rgba(0,245,212,0.3)] hover:shadow-[0_0_40px_rgba(0,245,212,0.55)] transition-all"
+                >
+                  Transmit Message →
+                </button>
+                <a
+                  id="mailto-fallback"
+                  href="mailto:sandeepswamiyou@gmail.com"
+                  class="interactive-el px-5 py-3.5 rounded-xl text-center font-mono text-xs text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                >
+                  Open Mail App
+                </a>
+              </div>
+
+              <!-- Confirmation Banner -->
+              <div id="form-confirmation" class="hidden rounded-2xl p-4 bg-emeraldData/15 border border-emeraldData/40 text-emerald-200 text-sm flex items-start gap-3">
+                <span class="text-lg">✦</span>
+                <div>
+                  <div class="font-display font-bold text-white">Transmission Logged Successfully!</div>
+                  <p class="text-xs text-emerald-200/90 mt-0.5">
+                    Thanks for reaching out. You can also launch your email app pre-filled with this message via the button above or email <span class="font-mono underline">sandeepswamiyou@gmail.com</span> directly.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         FOOTER
+    ======================================================================= -->
+    <footer class="border-t border-white/10 bg-obsidian/80 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p class="font-mono text-xs text-slate-400">
+          © 2025 Sandeep Swami — Junior Data Analyst · Built with 4D Spatial Engine · HTML · CSS · JS
+        </p>
+        <a
+          href="#hero"
+          class="interactive-el inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-cyber/15 border border-white/10 hover:border-cyber/40 font-mono text-xs text-slate-300 hover:text-cyber transition-all"
+        >
+          <span>Back to Top</span>
+          <span>↑</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       FLOATING "4D HYPER-LAB" MINI CONTROL BAR (BOTTOM-RIGHT, COLLAPSIBLE)
+  ========================================================================= -->
+  <aside id="hyper-lab" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 max-w-[calc(100vw-2rem)]">
+    <!-- Collapsed Floating Pill -->
+    <button
+      id="hyper-lab-pill"
+      type="button"
+      class="interactive-el glass-panel flex items-center gap-2.5 px-4 py-3 rounded-2xl border border-cyber/40 text-xs font-mono text-cyber shadow-[0_0_25px_rgba(0,245,212,0.22)] hover:border-cyber transition-all"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-cyber animate-pulse"></span>
+      <span class="font-semibold">4D Hyper-Lab</span>
+      <span class="text-slate-400">▲</span>
+    </button>
+
+    <!-- Expanded Interactive Control Panel -->
+    <div id="hyper-lab-panel" class="hidden glass-panel rounded-3xl p-4 sm:p-5 w-[310px] sm:w-[340px] border border-cyber/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)] space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyber animate-pulse"></span>
+          <span class="font-mono text-xs font-bold text-white tracking-wider">4D HYPER-LAB</span>
+        </div>
+        <button id="hyper-lab-close" type="button" class="interactive-el text-xs font-mono text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-white/10">
+          Minimize ▾
+        </button>
+      </div>
+
+      <!-- Geometry Selector -->
+      <div>
+        <div class="font-mono text-[10px] text-slate-400 uppercase tracking-widest mb-2">Centerpiece Geometry</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" class="geom-btn interactive-el px-2.5 py-2 rounded-xl text-[11px] font-mono text-left border transition-all bg-cyber/20 border-cyber/50 text-cyber" data-geom="tesseract">
+            4D Tesseract
+          </button>
+          <button type="button" class="geom-btn interactive-el px-2.5 py-2 rounded-xl text-[11px] font-mono text-left border transition-all bg-white/5 border-white/10 text-slate-300 hover:text-white" data-geom="cell16">
+            4D 16-Cell
+          </button>
+          <button type="button" class="geom-btn interactive-el px-2.5 py-2 rounded-xl text-[11px] font-mono text-left border transition-all bg-white/5 border-white/10 text-slate-300 hover:text-white" data-geom="neural">
+            3D Neural Sphere
+          </button>
+          <button type="button" class="geom-btn interactive-el px-2.5 py-2 rounded-xl text-[11px] font-mono text-left border transition-all bg-white/5 border-white/10 text-slate-300 hover:text-white" data-geom="torus">
+            3D Torus Matrix
+          </button>
+        </div>
+      </div>
+
+      <!-- Live 4D W-Axis Dimension Slider -->
+      <div>
+        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest mb-2">
+          <span class="text-slate-400">4D W-Axis Morph</span>
+          <span id="w-axis-readout" class="text-cyber">+0.00 rad</span>
+        </div>
+        <input id="w-axis-slider" type="range" min="-3.14" max="3.14" step="0.02" value="0" class="hyper-slider interactive-el" />
+      </div>
+
+      <!-- Warp & Shockwave Controls -->
+      <div class="flex items-center gap-2">
+        <button
+          id="warp-toggle-btn"
+          type="button"
+          class="interactive-el flex-1 px-3 py-2.5 rounded-xl font-mono text-[11px] font-semibold bg-white/5 hover:bg-violet/20 border border-white/15 text-slate-200 transition-all"
+        >
+          Auto-Pilot: ON
+        </button>
+        <button
+          id="shockwave-btn"
+          type="button"
+          class="interactive-el px-3 py-2.5 rounded-xl font-mono text-[11px] font-semibold bg-cyber/15 hover:bg-cyber/25 border border-cyber/35 text-cyber transition-all"
+          title="Emit a 3D Data Shockwave"
+        >
+          ✦ Pulse
+        </button>
+      </div>
+
+      <p class="font-mono text-[10px] text-slate-500 text-center">
+        Tip: Click anywhere on canvas for a 3D shockwave ripple
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       INTERACTIVE PROJECT DEEP-DIVE MODAL
+  ========================================================================= -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-obsidian/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog glass-panel rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-cyber/30 shadow-[0_30px_90px_rgba(0,0,0,0.9)]">
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="modal-tag" class="font-mono text-xs text-cyber uppercase tracking-widest">01 · AI · SAFETY · ML</span>
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Project Title</h3>
+          </div>
+          <button id="modal-close" type="button" class="interactive-el p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live Modal Metric Pills -->
+        <div id="modal-metrics" class="grid grid-cols-3 gap-3"></div>
+
+        <!-- Overview -->
+        <div class="space-y-3">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400">Executive Summary</h4>
+          <p id="modal-desc" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <!-- Analytical Pipeline Steps -->
+        <div class="space-y-3">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400">Analytical Architecture &amp; Highlights</h4>
+          <ul id="modal-highlights" class="space-y-2.5 text-sm text-slate-300"></ul>
+        </div>
+
+        <!-- Stack -->
+        <div class="space-y-2.5">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400">Technologies Used</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <a href="https://github.com/6581Sandeep" target="_blank" rel="noopener noreferrer" class="interactive-el inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyber/15 hover:bg-cyber/25 border border-cyber/35 text-cyber font-mono text-xs font-semibold transition-all">
+            Explore GitHub Profile ↗
+          </a>
+          <button id="modal-close-bottom" type="button" class="interactive-el px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-xs text-slate-300">
+            Close Inspector
+          </button>
+        </div>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <span>© 2025 Sandeep Swami — Junior Data Analyst</span>
-  <span>Built with HTML · CSS · JS · Passion for Data</span>
-</footer>
+  <!-- =========================================================================
+       TOAST NOTIFICATION CONTAINER (NO alert() EVER)
+  ========================================================================= -->
+  <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-[95] flex flex-col gap-2 pointer-events-none"></div>
 
-<script>
-  // Custom cursor — desktop only
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
+  <!-- =========================================================================
+       JAVASCRIPT: 4D/3D MATH ENGINE, INTERACTIONS, MINI CHARTS & SKILL SPHERE
+  ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
 
-  if (window.matchMedia('(hover: hover)').matches) {
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.left = mx - 6 + 'px';
-      cursor.style.top = my - 6 + 'px';
-    });
-    function animRing() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.left = rx - 18 + 'px';
-      ring.style.top = ry - 18 + 'px';
-      requestAnimationFrame(animRing);
-    }
-    animRing();
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; ring.style.transform = 'scale(0.5)'; });
-      el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
-    });
-  }
+      /* -----------------------------------------------------------------------
+         UTILITY: TOAST NOTIFICATIONS & CLIPBOARD (IFRAME SAFE)
+      ----------------------------------------------------------------------- */
+      function showToast(message, accent = '#00f5d4') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'glass-panel px-4 py-3 rounded-2xl text-xs font-mono text-white border flex items-center gap-2.5 shadow-xl transform translate-x-8 opacity-0 transition-all duration-300';
+        toast.style.borderColor = accent;
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background:${accent};box-shadow:0 0 10px ${accent};"></span><span>${message}</span>`;
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-x-8', 'opacity-0');
+        });
+        setTimeout(() => {
+          toast.classList.add('translate-x-8', 'opacity-0');
+          setTimeout(() => toast.remove(), 320);
+        }, 2600);
+      }
 
-  // Hamburger
-  const hamburger = document.getElementById('hamburger');
-  const navOverlay = document.getElementById('navOverlay');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navOverlay.classList.toggle('open');
-    document.body.style.overflow = navOverlay.classList.contains('open') ? 'hidden' : '';
-  });
-  document.querySelectorAll('.mob-link').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navOverlay.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  });
+      function copyTextReliable(text, label) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) {
+            showToast(`${label} copied: ${text}`, '#00f5d4');
+          } else {
+            showToast(`Ready to copy: ${text}`, '#7b61ff');
+          }
+        } catch (err) {
+          showToast(`Contact: ${text}`, '#7b61ff');
+        }
+      }
 
-  // Scroll reveal
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+      /* -----------------------------------------------------------------------
+         FAST BOOT SEQUENCE (~0.9s)
+      ----------------------------------------------------------------------- */
+      function initBootSequence() {
+        const bootScreen = document.getElementById('boot-screen');
+        const bootBar = document.getElementById('boot-bar');
+        const bootPercent = document.getElementById('boot-percent');
+        if (!bootScreen) return;
+
+        let progress = 0;
+        const start = performance.now();
+        const duration = 820;
+
+        function step(now) {
+          const elapsed = now - start;
+          progress = Math.min(100, Math.round((elapsed / duration) * 100));
+          if (bootBar) bootBar.style.width = progress + '%';
+          if (bootPercent) bootPercent.textContent = `MATRIX_4D :: ${String(progress).padStart(2, '0')}%`;
+          if (elapsed < duration) {
+            requestAnimationFrame(step);
+          } else {
+            setTimeout(() => bootScreen.classList.add('boot-hidden'), 80);
+          }
+        }
+        requestAnimationFrame(step);
+
+        bootScreen.addEventListener('click', () => {
+          bootScreen.classList.add('boot-hidden');
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         PURE HIGH-DPI 4D & 3D SPATIAL ENGINE
+         Authentic 4D Rotation Matrices (XW, YW, ZW, XY, XZ, YZ)
+         Stereographic 4D -> 3D -> 2D Perspective Projection + Additive Glow
+      ----------------------------------------------------------------------- */
+      const SpatialEngine = (function () {
+        const bgCanvas = document.getElementById('spatial-bg');
+        const heroCanvas = document.getElementById('hero-4d-canvas');
+        const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
+        const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let heroW = 400;
+        let heroH = 400;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        // Engine state
+        const state = {
+          geometry: 'tesseract', // 'tesseract' | 'cell16' | 'neural' | 'torus'
+          wSlider: 0,
+          autoPilot: true,
+          warpBoost: 1,
+          // Angles across all 6 4D planes
+          axw: 0.35,
+          ayw: 0.25,
+          azw: 0.15,
+          axy: 0.2,
+          axz: 0.4,
+          ayz: 0.15,
+          // Interactive drag velocity
+          velXZ: 0,
+          velYZ: 0,
+          velXW: 0,
+          isDragging: false,
+          lastX: 0,
+          lastY: 0,
+          // Mouse parallax
+          mouseX: 0,
+          mouseY: 0,
+          smoothMouseX: 0,
+          smoothMouseY: 0,
+          // Scroll choreography
+          scrollProgress: 0,
+          scrollVelocity: 0,
+          lastScrollY: 0,
+          // Current interpolated theme RGB
+          rgbPrimary: [0, 245, 212],
+          rgbSecondary: [123, 97, 255],
+          // FPS monitor
+          frameCount: 0,
+          lastFpsTime: performance.now(),
+          fps: 60,
+        };
+
+        // Palette stops for scroll choreography
+        const paletteStops = [
+          { t: 0.0, primary: [0, 245, 212], secondary: [123, 97, 255] },     // Cyber Cyan
+          { t: 0.33, primary: [123, 97, 255], secondary: [0, 245, 212] },    // Electric Violet
+          { t: 0.66, primary: [255, 46, 147], secondary: [123, 97, 255] },   // Plasma Magenta
+          { t: 1.0, primary: [16, 185, 129], secondary: [0, 245, 212] },     // Emerald Data
+        ];
+
+        function lerp(a, b, t) {
+          return a + (b - a) * t;
+        }
+
+        function samplePalette(progress) {
+          const p = Math.max(0, Math.min(1, progress));
+          for (let i = 0; i < paletteStops.length - 1; i++) {
+            const a = paletteStops[i];
+            const b = paletteStops[i + 1];
+            if (p >= a.t && p <= b.t) {
+              const localT = (p - a.t) / (b.t - a.t);
+              return {
+                primary: [
+                  Math.round(lerp(a.primary[0], b.primary[0], localT)),
+                  Math.round(lerp(a.primary[1], b.primary[1], localT)),
+                  Math.round(lerp(a.primary[2], b.primary[2], localT)),
+                ],
+                secondary: [
+                  Math.round(lerp(a.secondary[0], b.secondary[0], localT)),
+                  Math.round(lerp(a.secondary[1], b.secondary[1], localT)),
+                  Math.round(lerp(a.secondary[2], b.secondary[2], localT)),
+                ],
+              };
+            }
+          }
+          return paletteStops[0];
+        }
+
+        // ---------------------------------------------------------------------
+        // GEOMETRY BUILDERS (4D VERTICES + EDGES)
+        // ---------------------------------------------------------------------
+        const geometries = {};
+
+        // 1. 4D Tesseract (Hypercube): 16 vertices, 32 edges
+        (function buildTesseract() {
+          const verts = [];
+          const edges = [];
+          for (let i = 0; i < 16; i++) {
+            verts.push([
+              (i & 1) ? 1 : -1,
+              (i & 2) ? 1 : -1,
+              (i & 4) ? 1 : -1,
+              (i & 8) ? 1 : -1,
+            ]);
+          }
+          for (let i = 0; i < 16; i++) {
+            for (let j = i + 1; j < 16; j++) {
+              const diff = i ^ j;
+              if (diff && (diff & (diff - 1)) === 0) {
+                edges.push([i, j, (diff === 8) ? 1 : 0]); // type 1 = 4D connecting strut
+              }
+            }
+          }
+          geometries.tesseract = { verts, edges, label: 'DIM: 4D // TESSERACT' };
+        })();
+
+        // 2. 4D 16-Cell (Hyper-Octahedron / Cross-Polytope) + Nested Core
+        (function buildCell16() {
+          const verts = [
+            [1.45, 0, 0, 0], [-1.45, 0, 0, 0],
+            [0, 1.45, 0, 0], [0, -1.45, 0, 0],
+            [0, 0, 1.45, 0], [0, 0, -1.45, 0],
+            [0, 0, 0, 1.45], [0, 0, 0, -1.45],
+            // Inner harmonic octant vertices
+            [0.65, 0.65, 0, 0], [-0.65, -0.65, 0, 0],
+            [0, 0, 0.65, 0.65], [0, 0, -0.65, -0.65],
+          ];
+          const edges = [];
+          for (let i = 0; i < 8; i++) {
+            for (let j = i + 1; j < 8; j++) {
+              // Connect all non-opposite pairs
+              if (Math.floor(i / 2) !== Math.floor(j / 2)) {
+                edges.push([i, j, (i >= 6 || j >= 6) ? 1 : 0]);
+              }
+            }
+          }
+          edges.push([8, 10, 1], [8, 11, 1], [9, 10, 1], [9, 11, 1], [8, 9, 0], [10, 11, 0]);
+          geometries.cell16 = { verts, edges, label: 'DIM: 4D // 16-CELL' };
+        })();
+
+        // 3. 3D Neural Data Sphere (4D-Modulated Fibonacci Constellation)
+        (function buildNeuralSphere() {
+          const verts = [];
+          const edges = [];
+          const count = 42;
+          const phi = Math.PI * (3 - Math.sqrt(5));
+          for (let i = 0; i < count; i++) {
+            const y = 1 - (i / (count - 1)) * 2;
+            const r = Math.sqrt(Math.max(0, 1 - y * y));
+            const theta = phi * i;
+            const x = Math.cos(theta) * r * 1.25;
+            const z = Math.sin(theta) * r * 1.25;
+            const w = Math.sin(theta * 2 + y * 3) * 0.55;
+            verts.push([x, y * 1.25, z, w]);
+          }
+          for (let i = 0; i < count; i++) {
+            for (let j = i + 1; j < count; j++) {
+              const dx = verts[i][0] - verts[j][0];
+              const dy = verts[i][1] - verts[j][1];
+              const dz = verts[i][2] - verts[j][2];
+              const d = Math.hypot(dx, dy, dz);
+              if (d < 0.78) {
+                edges.push([i, j, (i + j) % 3 === 0 ? 1 : 0]);
+              }
+            }
+          }
+          geometries.neural = { verts, edges, label: 'DIM: 3D+W // NEURAL SPHERE' };
+        })();
+
+        // 4. 3D Torus Data Matrix (4D Harmonic Clifford Torus)
+        (function buildTorus() {
+          const verts = [];
+          const edges = [];
+          const rings = 14;
+          const segs = 10;
+          const R = 1.05;
+          const r = 0.42;
+          for (let i = 0; i < rings; i++) {
+            const u = (i / rings) * Math.PI * 2;
+            for (let j = 0; j < segs; j++) {
+              const v = (j / segs) * Math.PI * 2;
+              const x = (R + r * Math.cos(v)) * Math.cos(u);
+              const y = (R + r * Math.cos(v)) * Math.sin(u);
+              const z = r * Math.sin(v);
+              const w = Math.sin(u * 2 - v) * 0.48;
+              verts.push([x, y, z, w]);
+            }
+          }
+          for (let i = 0; i < rings; i++) {
+            for (let j = 0; j < segs; j++) {
+              const idx = i * segs + j;
+              const nextSeg = i * segs + ((j + 1) % segs);
+              const nextRing = ((i + 1) % rings) * segs + j;
+              edges.push([idx, nextSeg, 0]);
+              edges.push([idx, nextRing, 1]);
+            }
+          }
+          geometries.torus = { verts, edges, label: 'DIM: 3D+W // TORUS MATRIX' };
+        })();
+
+        // ---------------------------------------------------------------------
+        // BACKGROUND 3D PARTICLE CONSTELLATION & DATA SHOCKWAVES
+        // ---------------------------------------------------------------------
+        const particles = [];
+        const particleCount = window.innerWidth < 768 ? 75 : 135;
+        for (let i = 0; i < particleCount; i++) {
+          particles.push({
+            x: (Math.random() - 0.5) * 2.2,
+            y: (Math.random() - 0.5) * 2.2,
+            z: Math.random() * 2 + 0.4,
+            vx: (Math.random() - 0.5) * 0.0007,
+            vy: (Math.random() - 0.5) * 0.0007,
+            vz: -0.0008 - Math.random() * 0.0012,
+            size: 1 + Math.random() * 1.9,
+            energy: 0,
+          });
+        }
+
+        const shockwaves = [];
+
+        function emitShockwave(clientX, clientY) {
+          const [r, g, b] = state.rgbPrimary;
+          shockwaves.push({
+            x: clientX,
+            y: clientY,
+            radius: 8,
+            maxRadius: Math.max(width, height) * 0.42,
+            alpha: 0.9,
+            color: `${r}, ${g}, ${b}`,
+          });
+          // Also give a playful subtle rotational kick
+          state.velXW += 0.025;
+        }
+
+        // ---------------------------------------------------------------------
+        // 4D ROTATION MATRIX & STEREOGRAPHIC 4D -> 3D -> 2D PROJECTION
+        // ---------------------------------------------------------------------
+        function rotate4D(v, a) {
+          let [x, y, z, w] = v;
+          let c, s, t;
+
+          // XW plane
+          c = Math.cos(a.xw); s = Math.sin(a.xw);
+          t = x * c - w * s; w = x * s + w * c; x = t;
+
+          // YW plane
+          c = Math.cos(a.yw); s = Math.sin(a.yw);
+          t = y * c - w * s; w = y * s + w * c; y = t;
+
+          // ZW plane
+          c = Math.cos(a.zw); s = Math.sin(a.zw);
+          t = z * c - w * s; w = z * s + w * c; z = t;
+
+          // XY plane
+          c = Math.cos(a.xy); s = Math.sin(a.xy);
+          t = x * c - y * s; y = x * s + y * c; x = t;
+
+          // XZ plane
+          c = Math.cos(a.xz); s = Math.sin(a.xz);
+          t = x * c - z * s; z = x * s + z * c; x = t;
+
+          // YZ plane
+          c = Math.cos(a.yz); s = Math.sin(a.yz);
+          t = y * c - z * s; z = y * s + z * c; y = t;
+
+          return [x, y, z, w];
+        }
+
+        function project4DTo2D(v4, cx, cy, scale) {
+          // Stereographic 4D -> 3D
+          const wDist = 2.95;
+          const wFactor = 1.65 / (wDist - v4[3]);
+          const x3 = v4[0] * wFactor;
+          const y3 = v4[1] * wFactor;
+          const z3 = v4[2] * wFactor;
+
+          // Perspective 3D -> 2D
+          const camDist = 4.2;
+          const pFactor = 2.65 / (camDist - z3);
+          return {
+            x: cx + x3 * pFactor * scale,
+            y: cy + y3 * pFactor * scale,
+            z: z3,
+            w: v4[3],
+            pFactor,
+          };
+        }
+
+        function drawGeometry(ctx, cx, cy, scale, opacityScale, isHeroForeground) {
+          const geom = geometries[state.geometry] || geometries.tesseract;
+          const angles = {
+            xw: state.axw + state.wSlider,
+            yw: state.ayw + state.wSlider * 0.65,
+            zw: state.azw,
+            xy: state.axy,
+            xz: state.axz,
+            yz: state.ayz,
+          };
+
+          const projected = geom.verts.map((v) => {
+            const r4 = rotate4D(v, angles);
+            return project4DTo2D(r4, cx, cy, scale);
+          });
+
+          const [r1, g1, b1] = state.rgbPrimary;
+          const [r2, g2, b2] = state.rgbSecondary;
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          // Soft central nebula halo behind geometry
+          const halo = ctx.createRadialGradient(cx, cy, scale * 0.05, cx, cy, scale * 1.45);
+          halo.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${0.14 * opacityScale})`);
+          halo.addColorStop(0.55, `rgba(${r2}, ${g2}, ${b2}, ${0.06 * opacityScale})`);
+          halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(cx, cy, scale * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Render edges with depth & 4th-dimension W-luminance
+          for (let i = 0; i < geom.edges.length; i++) {
+            const [aIdx, bIdx, type] = geom.edges[i];
+            const pA = projected[aIdx];
+            const pB = projected[bIdx];
+            const avgW = (pA.w + pB.w) * 0.5;
+            const depthAlpha = Math.max(0.14, Math.min(0.95, 0.45 + (avgW + 1) * 0.25)) * opacityScale;
+
+            const grad = ctx.createLinearGradient(pA.x, pA.y, pB.x, pB.y);
+            if (type === 1) {
+              grad.addColorStop(0, `rgba(${r2}, ${g2}, ${b2}, ${depthAlpha})`);
+              grad.addColorStop(1, `rgba(${r1}, ${g1}, ${b1}, ${depthAlpha})`);
+            } else {
+              grad.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${depthAlpha})`);
+              grad.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, ${depthAlpha * 0.85})`);
+            }
+
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = (isHeroForeground ? 1.55 : 1.15) * (0.75 + pA.pFactor * 0.35);
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            ctx.lineTo(pB.x, pB.y);
+            ctx.stroke();
+          }
+
+          // Render glowing vertices
+          for (let i = 0; i < projected.length; i++) {
+            const p = projected[i];
+            const nodeR = Math.max(1.5, (isHeroForeground ? 3.2 : 2.2) * p.pFactor);
+            const alpha = Math.max(0.25, Math.min(1, 0.55 + p.w * 0.3)) * opacityScale;
+            ctx.fillStyle = p.w > 0
+              ? `rgba(${r1}, ${g1}, ${b1}, ${alpha})`
+              : `rgba(${r2}, ${g2}, ${b2}, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, nodeR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        // Orbiting Hero 3D Tech Badges Animation
+        const orbitBadges = Array.from(document.querySelectorAll('#orbit-badges-layer .orbit-badge'));
+        function updateOrbitBadges(timeSec) {
+          if (!orbitBadges.length) return;
+          const rx = heroW * 0.37;
+          const ry = heroH * 0.22;
+          orbitBadges.forEach((el, idx) => {
+            const angle = timeSec * 0.55 + (idx / orbitBadges.length) * Math.PI * 2 + state.axz * 0.35;
+            const tiltOffset = (idx % 2 === 0 ? 1 : -1) * Math.sin(angle * 2) * (heroH * 0.08);
+            const x = Math.cos(angle) * rx;
+            const y = Math.sin(angle) * ry + tiltOffset;
+            const depth = (Math.sin(angle) + 1) * 0.5; // 0 (back) -> 1 (front)
+            const scale = 0.78 + depth * 0.3;
+            const opacity = 0.42 + depth * 0.58;
+            el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(2)})`;
+            el.style.opacity = opacity.toFixed(2);
+            el.style.zIndex = depth > 0.5 ? '25' : '5';
+          });
+        }
+
+        // Resize all spatial canvases cleanly
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          if (bgCanvas) {
+            bgCanvas.width = Math.floor(width * dpr);
+            bgCanvas.height = Math.floor(height * dpr);
+            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          const heroStage = document.getElementById('hero-4d-stage');
+          if (heroCanvas && heroStage) {
+            const rect = heroStage.getBoundingClientRect();
+            heroW = Math.max(240, rect.width);
+            heroH = Math.max(240, rect.height);
+            heroCanvas.width = Math.floor(heroW * dpr);
+            heroCanvas.height = Math.floor(heroH * dpr);
+            heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+
+        // Main 60fps Spatial Render Loop
+        let lastTime = performance.now();
+        const telemetryEl = document.getElementById('stage-telemetry');
+        const fpsEl = document.getElementById('stage-fps');
+
+        function render(now) {
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+
+          // Update FPS display every 500ms
+          state.frameCount++;
+          if (now - state.lastFpsTime >= 500) {
+            state.fps = Math.round((state.frameCount * 1000) / (now - state.lastFpsTime));
+            state.frameCount = 0;
+            state.lastFpsTime = now;
+            if (fpsEl) fpsEl.textContent = `${state.fps} FPS`;
+          }
+
+          // Smooth mouse parallax
+          state.smoothMouseX += (state.mouseX - state.smoothMouseX) * 0.06;
+          state.smoothMouseY += (state.mouseY - state.smoothMouseY) * 0.06;
+
+          // Scroll choreography progress & palette interpolation
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollY = window.scrollY || window.pageYOffset;
+          const targetScroll = scrollY / maxScroll;
+          state.scrollVelocity = Math.min(0.08, Math.abs(scrollY - state.lastScrollY) * 0.0005);
+          state.lastScrollY = scrollY;
+          state.scrollProgress += (targetScroll - state.scrollProgress) * 0.08;
+
+          const pal = samplePalette(state.scrollProgress);
+          for (let c = 0; c < 3; c++) {
+            state.rgbPrimary[c] += (pal.primary[c] - state.rgbPrimary[c]) * 0.08;
+            state.rgbSecondary[c] += (pal.secondary[c] - state.rgbSecondary[c]) * 0.08;
+          }
+
+          // Advance 4D angles
+          const speedMult = (state.autoPilot ? 1 : 0.08) * state.warpBoost + state.scrollVelocity * 14;
+          if (!state.isDragging) {
+            state.axw += dt * 0.42 * speedMult + state.velXW;
+            state.ayw += dt * 0.28 * speedMult;
+            state.azw += dt * 0.16 * speedMult;
+            state.axz += dt * 0.34 * speedMult + state.velXZ;
+            state.ayz += dt * 0.21 * speedMult + state.velYZ;
+            state.velXZ *= 0.93;
+            state.velYZ *= 0.93;
+            state.velXW *= 0.92;
+          }
+
+          // -------------------------------------------------------------------
+          // 1. RENDER FULL-SCREEN BACKGROUND CANVAS
+          // -------------------------------------------------------------------
+          if (bgCtx) {
+            bgCtx.clearRect(0, 0, width, height);
+
+            const [r1, g1, b1] = state.rgbPrimary.map(Math.round);
+            const [r2, g2, b2] = state.rgbSecondary.map(Math.round);
+
+            // Render 3D Particle Constellation
+            const pxScreen = [];
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx * state.warpBoost;
+              p.y += p.vy * state.warpBoost;
+              p.z += p.vz * state.warpBoost * (1 + state.scrollVelocity * 20);
+              p.energy *= 0.94;
+
+              if (p.z < 0.2) {
+                p.z = 2.4;
+                p.x = (Math.random() - 0.5) * 2.2;
+                p.y = (Math.random() - 0.5) * 2.2;
+              }
+
+              const fov = 1.15 / p.z;
+              const sx = width * 0.5 + (p.x + state.smoothMouseX * 0.18) * width * 0.5 * fov;
+              const sy = height * 0.5 + (p.y + state.smoothMouseY * 0.18) * height * 0.5 * fov;
+
+              // Check shockwave influence
+              for (let s = 0; s < shockwaves.length; s++) {
+                const sw = shockwaves[s];
+                const dist = Math.hypot(sx - sw.x, sy - sw.y);
+                if (Math.abs(dist - sw.radius) < 34) {
+                  p.energy = Math.min(1, p.energy + 0.55);
+                }
+              }
+
+              if (sx >= -30 && sx <= width + 30 && sy >= -30 && sy <= height + 30) {
+                pxScreen.push({ sx, sy, z: p.z, size: p.size, energy: p.energy });
+                const alpha = Math.min(0.95, (1 - p.z / 2.6) * 0.55 + p.energy * 0.65);
+                const radius = p.size * (1.25 - p.z * 0.32) + p.energy * 1.8;
+                bgCtx.fillStyle = p.energy > 0.15
+                  ? `rgba(${r1}, ${g1}, ${b1}, ${alpha})`
+                  : (i % 3 === 0 ? `rgba(${r2}, ${g2}, ${b2}, ${alpha})` : `rgba(210, 235, 255, ${alpha * 0.7})`);
+                bgCtx.beginPath();
+                bgCtx.arc(sx, sy, Math.max(0.7, radius), 0, Math.PI * 2);
+                bgCtx.fill();
+              }
+            }
+
+            // Subtle constellation links near cursor
+            const mpx = (state.smoothMouseX * 0.5 + 0.5) * width;
+            const mpy = (state.smoothMouseY * 0.5 + 0.5) * height;
+            bgCtx.lineWidth = 0.75;
+            for (let i = 0; i < pxScreen.length; i++) {
+              const a = pxScreen[i];
+              const dm = Math.hypot(a.sx - mpx, a.sy - mpy);
+              if (dm < 175) {
+                bgCtx.strokeStyle = `rgba(${r1}, ${g1}, ${b1}, ${(1 - dm / 175) * 0.22})`;
+                bgCtx.beginPath();
+                bgCtx.moveTo(a.sx, a.sy);
+                bgCtx.lineTo(mpx, mpy);
+                bgCtx.stroke();
+              }
+            }
+
+            // Render Expanding 3D Data-Shockwave Ripples
+            for (let s = shockwaves.length - 1; s >= 0; s--) {
+              const sw = shockwaves[s];
+              sw.radius += 7.5;
+              sw.alpha *= 0.962;
+
+              bgCtx.save();
+              bgCtx.globalCompositeOperation = 'lighter';
+              bgCtx.strokeStyle = `rgba(${sw.color}, ${sw.alpha})`;
+              bgCtx.lineWidth = 2.2;
+              bgCtx.beginPath();
+              bgCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+              bgCtx.stroke();
+
+              bgCtx.strokeStyle = `rgba(${sw.color}, ${sw.alpha * 0.35})`;
+              bgCtx.lineWidth = 1;
+              bgCtx.beginPath();
+              bgCtx.arc(sw.x, sw.y, Math.max(1, sw.radius * 0.72), 0, Math.PI * 2);
+              bgCtx.stroke();
+              bgCtx.restore();
+
+              if (sw.alpha < 0.02 || sw.radius > sw.maxRadius) {
+                shockwaves.splice(s, 1);
+              }
+            }
+
+            // Scroll-choreographed background 4D centerpiece
+            // Gently glides behind content as user scrolls past the Hero
+            const sp = state.scrollProgress;
+            const bgCx = width * (0.5 + Math.sin(sp * Math.PI * 2.2) * (width < 768 ? 0.14 : 0.24)) + state.smoothMouseX * 26;
+            const bgCy = height * (0.48 + Math.cos(sp * Math.PI * 1.6) * 0.12) + state.smoothMouseY * 22;
+            const baseScale = Math.min(width, height) * (width < 768 ? 0.28 : 0.26) * (0.92 + Math.sin(sp * Math.PI) * 0.22);
+            // Soft opacity behind content so readability is crystal clear
+            const bgOpacity = sp < 0.08 ? 0.28 : 0.42;
+            drawGeometry(bgCtx, bgCx, bgCy, baseScale, bgOpacity, false);
+          }
+
+          // -------------------------------------------------------------------
+          // 2. RENDER FOREGROUND INTERACTIVE HERO 4D STAGE
+          // -------------------------------------------------------------------
+          if (heroCtx) {
+            heroCtx.clearRect(0, 0, heroW, heroH);
+            const hScale = Math.min(heroW, heroH) * 0.245;
+            drawGeometry(heroCtx, heroW * 0.5, heroH * 0.5, hScale, 0.98, true);
+          }
+
+          updateOrbitBadges(now / 1000);
+
+          if (telemetryEl) {
+            const xwStr = (((state.axw + state.wSlider) % (Math.PI * 2))).toFixed(2);
+            const wStr = (state.wSlider >= 0 ? '+' : '') + state.wSlider.toFixed(2);
+            telemetryEl.textContent = `XW: ${xwStr} · W: ${wStr}`;
+          }
+
+          requestAnimationFrame(render);
+        }
+
+        // Bind Hero Drag Interaction (Mouse + Touch)
+        function bindInteractions() {
+          const heroStage = document.getElementById('hero-4d-stage');
+          if (heroStage) {
+            const onStart = (x, y) => {
+              state.isDragging = true;
+              state.lastX = x;
+              state.lastY = y;
+            };
+            const onMove = (x, y) => {
+              if (!state.isDragging) return;
+              const dx = x - state.lastX;
+              const dy = y - state.lastY;
+              state.axz += dx * 0.011;
+              state.ayz += dy * 0.011;
+              state.axw += (dx - dy) * 0.005;
+              state.velXZ = dx * 0.0022;
+              state.velYZ = dy * 0.0022;
+              state.lastX = x;
+              state.lastY = y;
+            };
+            const onEnd = () => {
+              state.isDragging = false;
+            };
+
+            heroStage.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => {
+              state.mouseX = (e.clientX / width) * 2 - 1;
+              state.mouseY = (e.clientY / height) * 2 - 1;
+              onMove(e.clientX, e.clientY);
+            });
+            window.addEventListener('mouseup', onEnd);
+
+            heroStage.addEventListener('touchstart', (e) => {
+              if (e.touches.length) onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            heroStage.addEventListener('touchmove', (e) => {
+              if (e.touches.length) onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            heroStage.addEventListener('touchend', onEnd);
+          }
+
+          // Click anywhere on background to emit 3D data-shockwave ripple
+          document.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, input, textarea, select, #hyper-lab, #project-modal .modal-dialog')) return;
+            emitShockwave(e.clientX, e.clientY);
+          });
+
+          window.addEventListener('resize', resize);
+        }
+
+        return {
+          start() {
+            resize();
+            bindInteractions();
+            requestAnimationFrame(render);
+          },
+          setGeometry(geomKey) {
+            if (geometries[geomKey]) {
+              state.geometry = geomKey;
+              const labelEl = document.getElementById('stage-dim-label');
+              if (labelEl) labelEl.textContent = geometries[geomKey].label;
+              emitShockwave(width * 0.5, height * 0.5);
+            }
+          },
+          setWSlider(val) {
+            state.wSlider = parseFloat(val) || 0;
+          },
+          toggleWarp() {
+            if (state.autoPilot && state.warpBoost === 1) {
+              state.warpBoost = 2.6;
+              return 'WARP: HYPER';
+            } else if (state.warpBoost > 1) {
+              state.autoPilot = false;
+              state.warpBoost = 1;
+              return 'Auto-Pilot: PAUSED';
+            } else {
+              state.autoPilot = true;
+              state.warpBoost = 1;
+              return 'Auto-Pilot: ON';
+            }
+          },
+          pulse() {
+            emitShockwave(width * 0.5, height * 0.45);
+          },
+        };
+      })();
+
+      /* -----------------------------------------------------------------------
+         4D HYPER-LAB FLOATING CONTROLS
+      ----------------------------------------------------------------------- */
+      function initHyperLab() {
+        const pill = document.getElementById('hyper-lab-pill');
+        const panel = document.getElementById('hyper-lab-panel');
+        const closeBtn = document.getElementById('hyper-lab-close');
+        const navToggle = document.getElementById('nav-4d-toggle');
+        const geomBtns = document.querySelectorAll('.geom-btn');
+        const wSlider = document.getElementById('w-axis-slider');
+        const wReadout = document.getElementById('w-axis-readout');
+        const warpBtn = document.getElementById('warp-toggle-btn');
+        const shockBtn = document.getElementById('shockwave-btn');
+
+        function setOpen(open) {
+          if (!pill || !panel) return;
+          if (open) {
+            pill.classList.add('hidden');
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+            pill.classList.remove('hidden');
+          }
+        }
+
+        pill && pill.addEventListener('click', () => setOpen(true));
+        closeBtn && closeBtn.addEventListener('click', () => setOpen(false));
+        navToggle && navToggle.addEventListener('click', () => {
+          const isClosed = panel.classList.contains('hidden');
+          setOpen(isClosed);
+        });
+
+        geomBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            geomBtns.forEach((b) => {
+              b.classList.remove('bg-cyber/20', 'border-cyber/50', 'text-cyber');
+              b.classList.add('bg-white/5', 'border-white/10', 'text-slate-300');
+            });
+            btn.classList.remove('bg-white/5', 'border-white/10', 'text-slate-300');
+            btn.classList.add('bg-cyber/20', 'border-cyber/50', 'text-cyber');
+            SpatialEngine.setGeometry(btn.dataset.geom);
+            showToast(`4D Engine switched to ${btn.textContent.trim()}`, '#00f5d4');
+          });
+        });
+
+        if (wSlider) {
+          wSlider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            SpatialEngine.setWSlider(val);
+            if (wReadout) wReadout.textContent = `${val >= 0 ? '+' : ''}${val.toFixed(2)} rad`;
+          });
+        }
+
+        if (warpBtn) {
+          warpBtn.addEventListener('click', () => {
+            const label = SpatialEngine.toggleWarp();
+            warpBtn.textContent = label;
+            if (label.includes('HYPER')) {
+              warpBtn.classList.add('border-magenta/50', 'text-pink-300', 'bg-magenta/20');
+              showToast('Hyper-Warp engaged!', '#ff2e93');
+            } else {
+              warpBtn.classList.remove('border-magenta/50', 'text-pink-300', 'bg-magenta/20');
+            }
+          });
+        }
+
+        if (shockBtn) {
+          shockBtn.addEventListener('click', () => SpatialEngine.pulse());
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         TYPING / CYCLING HERO ROLE SUBTITLE
+      ----------------------------------------------------------------------- */
+      function initTypingSubtitle() {
+        const el = document.getElementById('typing-role');
+        if (!el) return;
+        const roles = [
+          'Junior Data Analyst',
+          'Python & SQL Specialist',
+          'Power BI Architect',
+          'Aspiring Data Scientist',
+        ];
+        let roleIdx = 0;
+        let charIdx = roles[0].length;
+        let deleting = true;
+
+        function tick() {
+          const current = roles[roleIdx];
+          if (deleting) {
+            charIdx--;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx <= 0) {
+              deleting = false;
+              roleIdx = (roleIdx + 1) % roles.length;
+              setTimeout(tick, 320);
+              return;
+            }
+            setTimeout(tick, 38);
+          } else {
+            charIdx++;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx >= current.length) {
+              deleting = true;
+              setTimeout(tick, 2100);
+              return;
+            }
+            setTimeout(tick, 68);
+          }
+        }
+        setTimeout(tick, 2200);
+      }
+
+      /* -----------------------------------------------------------------------
+         INTERACTIVE 3D ROTATING SKILL TAG SPHERE
+      ----------------------------------------------------------------------- */
+      function initSkillSphere() {
+        const container = document.getElementById('skill-sphere-container');
+        const stage = document.getElementById('skill-sphere-stage');
+        const label = document.getElementById('sphere-active-label');
+        if (!container || !stage) return;
+
+        const skills = [
+          { name: 'Python', cat: 'programming', color: '#00f5d4' },
+          { name: 'SQL', cat: 'programming', color: '#00f5d4' },
+          { name: 'Pandas', cat: 'programming', color: '#00f5d4' },
+          { name: 'NumPy', cat: 'programming', color: '#00f5d4' },
+          { name: 'Threading', cat: 'programming', color: '#00f5d4' },
+          { name: 'Power BI', cat: 'analytics', color: '#a78bfa' },
+          { name: 'Data Analysis', cat: 'analytics', color: '#a78bfa' },
+          { name: 'ETL', cat: 'analytics', color: '#a78bfa' },
+          { name: 'Data Modeling', cat: 'analytics', color: '#a78bfa' },
+          { name: 'KPI Reporting', cat: 'analytics', color: '#a78bfa' },
+          { name: 'Dashboard Dev', cat: 'analytics', color: '#a78bfa' },
+          { name: 'Data Cleaning', cat: 'processing', color: '#f472b6' },
+          { name: 'Transformation', cat: 'processing', color: '#f472b6' },
+          { name: 'EDA', cat: 'processing', color: '#f472b6' },
+          { name: 'Insights', cat: 'processing', color: '#f472b6' },
+          { name: 'Power Query', cat: 'tools', color: '#34d399' },
+          { name: 'DAX', cat: 'tools', color: '#34d399' },
+          { name: 'GitHub', cat: 'tools', color: '#34d399' },
+          { name: 'Jupyter', cat: 'tools', color: '#34d399' },
+          { name: 'Kaggle', cat: 'tools', color: '#34d399' },
+        ];
+
+        const nodes = [];
+        const phi = Math.PI * (3 - Math.sqrt(5));
+        skills.forEach((sk, i) => {
+          const y = 1 - (i / (skills.length - 1)) * 2;
+          const r = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = phi * i;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = sk.name;
+          btn.className = 'interactive-el absolute left-1/2 top-1/2 px-3 py-1 rounded-full font-mono text-[11px] font-semibold border bg-obsidian/85 whitespace-nowrap cursor-pointer transition-colors';
+          btn.style.color = sk.color;
+          btn.style.borderColor = sk.color + '55';
+          btn.style.boxShadow = `0 0 14px ${sk.color}26`;
+          btn.addEventListener('click', () => {
+            highlightCategory(sk.cat, sk.name, sk.color);
+          });
+          stage.appendChild(btn);
+          nodes.push({
+            x: Math.cos(theta) * r,
+            y,
+            z: Math.sin(theta) * r,
+            el: btn,
+          });
+        });
+
+        function highlightCategory(cat, skillName, color) {
+          if (label) {
+            label.textContent = `SELECTED :: ${skillName.toUpperCase()} (${cat.toUpperCase()})`;
+            label.style.color = color;
+          }
+          document.querySelectorAll('.skill-cat-card').forEach((card) => {
+            if (card.dataset.category === cat) {
+              card.style.borderColor = color;
+              card.style.boxShadow = `0 0 36px ${color}33`;
+            } else {
+              card.style.borderColor = '';
+              card.style.boxShadow = '';
+            }
+          });
+        }
+
+        let rotX = 0.005;
+        let rotY = 0.009;
+        let targetRotX = 0.004;
+        let targetRotY = 0.008;
+        let dragging = false;
+        let lx = 0;
+        let ly = 0;
+
+        container.addEventListener('mousemove', (e) => {
+          const rect = container.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          if (!dragging) {
+            targetRotY = nx * 0.025;
+            targetRotX = -ny * 0.025;
+          }
+        });
+        container.addEventListener('mouseleave', () => {
+          targetRotX = 0.004;
+          targetRotY = 0.008;
+          dragging = false;
+        });
+
+        container.addEventListener('touchstart', (e) => {
+          if (e.touches.length) {
+            dragging = true;
+            lx = e.touches[0].clientX;
+            ly = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        container.addEventListener('touchmove', (e) => {
+          if (dragging && e.touches.length) {
+            const dx = e.touches[0].clientX - lx;
+            const dy = e.touches[0].clientY - ly;
+            targetRotY = dx * 0.0045;
+            targetRotX = -dy * 0.0045;
+            lx = e.touches[0].clientX;
+            ly = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        container.addEventListener('touchend', () => {
+          dragging = false;
+          targetRotX = 0.004;
+          targetRotY = 0.008;
+        });
+
+        function animateSphere() {
+          rotX += (targetRotX - rotX) * 0.08;
+          rotY += (targetRotY - rotY) * 0.08;
+
+          const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+          const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+          const radius = Math.min(container.clientWidth, container.clientHeight) * 0.36;
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            // Rotate around Y
+            const x1 = n.x * cosY - n.z * sinY;
+            const z1 = n.x * sinY + n.z * cosY;
+            // Rotate around X
+            const y2 = n.y * cosX - z1 * sinX;
+            const z2 = n.y * sinX + z1 * cosX;
+            n.x = x1;
+            n.y = y2;
+            n.z = z2;
+
+            const depth = (n.z + 1.35) / 2.35;
+            const scale = 0.72 + depth * 0.42;
+            const opacity = 0.25 + depth * 0.75;
+            const tx = n.x * radius;
+            const ty = n.y * radius;
+            n.el.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) scale(${scale.toFixed(2)})`;
+            n.el.style.opacity = opacity.toFixed(2);
+            n.el.style.zIndex = String(Math.round(depth * 30));
+          }
+          requestAnimationFrame(animateSphere);
+        }
+        requestAnimationFrame(animateSphere);
+      }
+
+      /* -----------------------------------------------------------------------
+         LIVE MINI DATA VISUALIZATION CANVASES FOR PROJECTS
+      ----------------------------------------------------------------------- */
+      function initProjectMiniVisuals() {
+        const c0 = document.getElementById('proj-canvas-0');
+        const c1 = document.getElementById('proj-canvas-1');
+        const c2 = document.getElementById('proj-canvas-2');
+        if (!c0 || !c1 || !c2) return;
+
+        const canvases = [c0, c1, c2];
+        const ctxs = canvases.map((c) => c.getContext('2d'));
+        const dims = [
+          { w: 360, h: 208 },
+          { w: 360, h: 208 },
+          { w: 360, h: 208 },
+        ];
+
+        function sizeCanvases() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvases.forEach((c, idx) => {
+            const rect = c.getBoundingClientRect();
+            const w = Math.max(200, rect.width);
+            const h = Math.max(160, rect.height);
+            dims[idx] = { w, h };
+            c.width = Math.floor(w * dpr);
+            c.height = Math.floor(h * dpr);
+            ctxs[idx].setTransform(dpr, 0, 0, dpr, 0, 0);
+          });
+        }
+        sizeCanvases();
+        window.addEventListener('resize', sizeCanvases);
+
+        // Pre-generate deterministic geospatial points & scatter points
+        const geoNodes = [
+          { x: 0.28, y: 0.42, safe: true },
+          { x: 0.64, y: 0.34, safe: false },
+          { x: 0.72, y: 0.66, safe: true },
+          { x: 0.44, y: 0.68, safe: false },
+          { x: 0.36, y: 0.28, safe: true },
+          { x: 0.56, y: 0.54, safe: true },
+        ];
+
+        const scatterPts = [];
+        for (let i = 0; i < 34; i++) {
+          const nx = 0.1 + (i / 33) * 0.8;
+          const curve = 0.78 - Math.pow(nx - 0.08, 1.35) * 0.68;
+          const noise = (Math.sin(i * 12.7) * 0.09);
+          scatterPts.push({ x: nx, y: Math.max(0.15, Math.min(0.86, curve + noise)), phase: i * 0.4 });
+        }
+
+        function drawAll(now) {
+          const t = now / 1000;
+
+          // --- 01: Geospatial Radar / Heatmap Pulse ---
+          {
+            const ctx = ctxs[0];
+            const { w, h } = dims[0];
+            ctx.clearRect(0, 0, w, h);
+
+            // Subtle coordinate grid
+            ctx.strokeStyle = 'rgba(0, 245, 212, 0.08)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < w; gx += 28) {
+              ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+            }
+            for (let gy = 0; gy < h; gy += 28) {
+              ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+            }
+
+            const cx = w * 0.52;
+            const cy = h * 0.52;
+            const maxR = Math.min(w, h) * 0.44;
+
+            // Concentric radar rings
+            for (let r = 1; r <= 3; r++) {
+              ctx.strokeStyle = 'rgba(0, 245, 212, 0.18)';
+              ctx.beginPath();
+              ctx.arc(cx, cy, (maxR / 3) * r, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            // Sweeping radar wedge
+            const sweep = t * 1.45;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(sweep);
+            const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, maxR);
+            grad.addColorStop(0, 'rgba(0, 245, 212, 0.35)');
+            grad.addColorStop(1, 'rgba(0, 245, 212, 0.02)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, maxR, -0.55, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(0, 245, 212, 0.85)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(maxR, 0);
+            ctx.stroke();
+            ctx.restore();
+
+            // Safe / Unsafe heatmap pulses
+            geoNodes.forEach((n, idx) => {
+              const px = n.x * w;
+              const py = n.y * h;
+              const pulse = (Math.sin(t * 2.6 + idx * 1.4) + 1) * 0.5;
+              const col = n.safe ? '0, 245, 212' : '255, 46, 147';
+              ctx.fillStyle = `rgba(${col}, ${0.14 + pulse * 0.18})`;
+              ctx.beginPath();
+              ctx.arc(px, py, 8 + pulse * 10, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = `rgba(${col}, 0.95)`;
+              ctx.beginPath();
+              ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+
+          // --- 02: Multi-Bar KPI & Risk Trend Sparkline ---
+          {
+            const ctx = ctxs[1];
+            const { w, h } = dims[1];
+            ctx.clearRect(0, 0, w, h);
+
+            // Baseline guides
+            ctx.strokeStyle = 'rgba(123, 97, 255, 0.12)';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 4; i++) {
+              const y = (h / 5) * i;
+              ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y); ctx.stroke();
+            }
+
+            const barCount = 9;
+            const padX = 28;
+            const usableW = w - padX * 2;
+            const barW = usableW / barCount - 8;
+            const baseHeights = [0.42, 0.65, 0.52, 0.82, 0.61, 0.9, 0.72, 0.55, 0.78];
+
+            const sparkPts = [];
+            for (let i = 0; i < barCount; i++) {
+              const dynamic = baseHeights[i] + Math.sin(t * 1.8 + i * 0.85) * 0.08;
+              const bh = Math.max(18, dynamic * (h * 0.62));
+              const bx = padX + i * (usableW / barCount) + 4;
+              const by = h - 22 - bh;
+
+              const barGrad = ctx.createLinearGradient(0, by, 0, h - 22);
+              barGrad.addColorStop(0, i === 5 || i === 3 ? 'rgba(255, 46, 147, 0.85)' : 'rgba(123, 97, 255, 0.85)');
+              barGrad.addColorStop(1, 'rgba(0, 245, 212, 0.15)');
+              ctx.fillStyle = barGrad;
+              ctx.beginPath();
+              ctx.roundRect ? ctx.roundRect(bx, by, barW, bh, 5) : ctx.rect(bx, by, barW, bh);
+              ctx.fill();
+
+              sparkPts.push({ x: bx + barW * 0.5, y: by - 10 });
+            }
+
+            // Risk Trend Sparkline
+            ctx.strokeStyle = '#00f5d4';
+            ctx.lineWidth = 2;
+            ctx.shadowColor = '#00f5d4';
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            sparkPts.forEach((pt, idx) => {
+              if (idx === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            });
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            sparkPts.forEach((pt) => {
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+
+          // --- 03: Scatter-Plot & Regression Curve ---
+          {
+            const ctx = ctxs[2];
+            const { w, h } = dims[2];
+            ctx.clearRect(0, 0, w, h);
+
+            // Axes
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(26, 22);
+            ctx.lineTo(26, h - 22);
+            ctx.lineTo(w - 22, h - 22);
+            ctx.stroke();
+
+            // Animated scatter points
+            scatterPts.forEach((pt) => {
+              const px = pt.x * w;
+              const py = pt.y * h + Math.sin(t * 2 + pt.phase) * 3;
+              const glow = 0.55 + Math.sin(t * 3 + pt.phase) * 0.35;
+              ctx.fillStyle = `rgba(255, 46, 147, ${glow})`;
+              ctx.beginPath();
+              ctx.arc(px, py, 3, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            // Glowing regression curve
+            ctx.strokeStyle = '#00f5d4';
+            ctx.lineWidth = 2.4;
+            ctx.shadowColor = '#00f5d4';
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            const steps = 40;
+            for (let s = 0; s <= steps; s++) {
+              const u = s / steps;
+              const nx = 0.09 + u * 0.82;
+              const ny = 0.78 - Math.pow(nx - 0.08, 1.35) * 0.68 + Math.sin(t * 1.4 + u * 3) * 0.012;
+              const px = nx * w;
+              const py = ny * h;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Moving scanner cursor along regression line
+            const scanU = (Math.sin(t * 0.9) + 1) * 0.5;
+            const snx = 0.09 + scanU * 0.82;
+            const sny = 0.78 - Math.pow(snx - 0.08, 1.35) * 0.68;
+            ctx.strokeStyle = 'rgba(0, 245, 212, 0.3)';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(snx * w, 24);
+            ctx.lineTo(snx * w, h - 22);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(snx * w, sny * h, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(drawAll);
+        }
+        requestAnimationFrame(drawAll);
+      }
+
+      /* -----------------------------------------------------------------------
+         PROJECT DEEP-DIVE MODAL
+      ----------------------------------------------------------------------- */
+      const projectData = [
+        {
+          tag: '01 · AI · SAFETY · ML',
+          title: 'AI for Bharat — Women Safety Prediction System',
+          desc: 'End-to-end AI-based safety prediction system using location data, historical incident patterns, and environmental cues to classify areas as Safe or Unsafe. Features real-time alerts and an interactive map interface built with prompt engineering and AI tools.',
+          metrics: [
+            { label: 'Task', value: 'Classification' },
+            { label: 'Interface', value: 'Live Map' },
+            { label: 'Signal', value: 'Real-Time Alerts' },
+          ],
+          highlights: [
+            'Combined location coordinates, historical incident density, and environmental indicators to compute spatial safety classifications (Safe vs. Unsafe).',
+            'Designed an interactive geospatial map interface delivering instant alert overlays for high-risk corridors.',
+            'Accelerated pipeline iteration and edge-case reasoning using structured prompt engineering and modern AI workflows.',
+          ],
+          tags: ['Python', 'AI/ML', 'Prompt Engineering', 'Geospatial Data', 'Classification'],
+        },
+        {
+          tag: '02 · POWER BI · ETL · DAX',
+          title: 'Insurance Risk & Claims Analysis Dashboard',
+          desc: 'Full end-to-end Power BI dashboard with ETL pipelines and data modeling via Power Query and DAX. Analyzes insurance risk, claims data, and policyholder demographics. Exposes high-risk segments and regional trends through interactive KPI visualizations.',
+          metrics: [
+            { label: 'BI Engine', value: 'Power BI' },
+            { label: 'Modeling', value: 'Power Query + DAX' },
+            { label: 'Output', value: 'KPI Suite' },
+          ],
+          highlights: [
+            'Built automated ETL ingestion and cleaning transformations inside Power Query to normalize multi-table policy and claims feeds.',
+            'Authored custom DAX measures for claim frequency, loss ratios, regional exposure, and high-risk demographic slicing.',
+            'Delivered executive-ready interactive filters enabling stakeholders to drill down from national trends to granular policyholder segments.',
+          ],
+          tags: ['Power BI', 'Power Query', 'DAX', 'ETL', 'Data Modeling'],
+        },
+        {
+          tag: '03 · PYTHON · EDA',
+          title: 'Car Price Analysis',
+          desc: 'Data cleaning and exploratory analysis of car pricing datasets using Pandas. Structured raw data for insight generation and reporting, applying analytical thinking to identify pricing patterns and key features influencing car market valuations.',
+          metrics: [
+            { label: 'Core Tool', value: 'Python / Pandas' },
+            { label: 'Focus', value: 'EDA & Cleaning' },
+            { label: 'Notebook', value: 'Jupyter' },
+          ],
+          highlights: [
+            'Cleaned missing entries, standardized categorical attributes, and resolved pricing outliers across raw automotive datasets using Pandas.',
+            'Performed univariate and multivariate Exploratory Data Analysis (EDA) to uncover depreciation trends and value drivers.',
+            'Structured clean analytical summaries highlighting the strongest feature correlations influencing vehicle market valuations.',
+          ],
+          tags: ['Python', 'Pandas', 'EDA', 'Data Cleaning', 'Jupyter'],
+        },
+      ];
+
+      function initProjectModal() {
+        const modal = document.getElementById('project-modal');
+        const closeTop = document.getElementById('modal-close');
+        const closeBot = document.getElementById('modal-close-bottom');
+        if (!modal) return;
+
+        function openProject(idx) {
+          const p = projectData[idx];
+          if (!p) return;
+          document.getElementById('modal-tag').textContent = p.tag;
+          document.getElementById('modal-title').textContent = p.title;
+          document.getElementById('modal-desc').textContent = p.desc;
+
+          document.getElementById('modal-metrics').innerHTML = p.metrics
+            .map(
+              (m) => `
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 text-center">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">${m.label}</div>
+                <div class="font-display text-sm sm:text-base font-bold text-cyber mt-1">${m.value}</div>
+              </div>`
+            )
+            .join('');
+
+          document.getElementById('modal-highlights').innerHTML = p.highlights
+            .map(
+              (h) => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-cyber mt-1 text-xs">▹</span>
+                <span>${h}</span>
+              </li>`
+            )
+            .join('');
+
+          document.getElementById('modal-tags').innerHTML = p.tags
+            .map(
+              (t) => `<span class="px-3 py-1 rounded-xl bg-cyber/10 border border-cyber/25 font-mono text-xs text-cyber">${t}</span>`
+            )
+            .join('');
+
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const idx = parseInt(card.dataset.project, 10);
+          card.addEventListener('click', () => openProject(idx));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProject(idx);
+            }
+          });
+        });
+
+        closeTop && closeTop.addEventListener('click', closeModal);
+        closeBot && closeBot.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         3D TILT, SPOTLIGHT, FOIL SHEEN & MAGNETIC BUTTONS
+      ----------------------------------------------------------------------- */
+      function initMicroInteractions() {
+        const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+        // 3D Tilt & Spotlight + Foil Tracking
+        if (finePointer) {
+          document.querySelectorAll('.tilt-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              const px = x / rect.width;
+              const py = y / rect.height;
+              const rotY = (px - 0.5) * 10;
+              const rotX = (0.5 - py) * 10;
+              card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+              card.style.setProperty('--card-x', `${x.toFixed(1)}px`);
+              card.style.setProperty('--card-y', `${y.toFixed(1)}px`);
+              card.style.setProperty('--foil-x', `${(px * 100).toFixed(1)}%`);
+              card.style.setProperty('--foil-y', `${(py * 100).toFixed(1)}%`);
+            });
+            card.addEventListener('mouseleave', () => {
+              card.style.transform = '';
+            });
+          });
+
+          // Magnetic CTA Buttons
+          document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+              const rect = btn.getBoundingClientRect();
+              const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+              const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+              btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+              btn.style.transform = '';
+            });
+          });
+
+          // Custom Magnetic Cursor
+          const dot = document.getElementById('cursor-dot');
+          const ring = document.getElementById('cursor-ring');
+          if (dot && ring) {
+            let cx = -100, cy = -100, rx = -100, ry = -100;
+            window.addEventListener('mousemove', (e) => {
+              cx = e.clientX;
+              cy = e.clientY;
+              dot.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+            });
+            function cursorLoop() {
+              rx += (cx - rx) * 0.16;
+              ry += (cy - ry) * 0.16;
+              ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+              requestAnimationFrame(cursorLoop);
+            }
+            requestAnimationFrame(cursorLoop);
+
+            document.addEventListener('mouseover', (e) => {
+              if (e.target.closest('.interactive-el, a, button, input, textarea, select')) {
+                document.body.classList.add('cursor-hover');
+              }
+            });
+            document.addEventListener('mouseout', (e) => {
+              if (e.target.closest('.interactive-el, a, button, input, textarea, select')) {
+                document.body.classList.remove('cursor-hover');
+              }
+            });
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         SCROLL SPY, LASER PROGRESS, TIMELINE BEAM, REVEAL & COUNTERS
+      ----------------------------------------------------------------------- */
+      function initScrollFeatures() {
+        const laser = document.getElementById('scroll-laser');
+        const timelineWrapper = document.getElementById('timeline-wrapper');
+        const timelineBeam = document.getElementById('timeline-beam');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = ['about', 'skills', 'projects', 'journey', 'credentials', 'contact']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+
+        function onScroll() {
+          const scrollY = window.scrollY || window.pageYOffset;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          if (laser) {
+            laser.style.width = `${Math.min(100, (scrollY / maxScroll) * 100).toFixed(2)}%`;
+          }
+
+          // Active Scroll-Spy Nav Link
+          let currentId = '';
+          const probeY = scrollY + window.innerHeight * 0.35;
+          sections.forEach((sec) => {
+            if (probeY >= sec.offsetTop) currentId = sec.id;
+          });
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.dataset.section === currentId);
+          });
+
+          // Timeline Laser Beam Fill
+          if (timelineWrapper && timelineBeam) {
+            const rect = timelineWrapper.getBoundingClientRect();
+            const startY = window.innerHeight * 0.72;
+            const filled = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, rect.height)));
+            timelineBeam.style.height = `${(filled * 100).toFixed(1)}%`;
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(el));
+
+        // Rolling Number Counters
+        const counterObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const target = parseFloat(el.dataset.target || '0');
+              const decimals = parseInt(el.dataset.decimals || '0', 10);
+              const suffix = el.dataset.suffix || '';
+              const duration = 1200;
+              const startTime = performance.now();
+
+              function step(now) {
+                const progress = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const val = target * eased;
+                el.textContent = val.toFixed(decimals) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+                else el.textContent = target.toFixed(decimals) + suffix;
+              }
+              requestAnimationFrame(step);
+              counterObserver.unobserve(el);
+            });
+          },
+          { threshold: 0.3 }
+        );
+        document.querySelectorAll('.counter').forEach((c) => counterObserver.observe(c));
+      }
+
+      /* -----------------------------------------------------------------------
+         MOBILE NAV, JOURNEY FILTER, COPY BUTTONS & CONTACT COMPOSER
+      ----------------------------------------------------------------------- */
+      function initUIControls() {
+        // Mobile Hamburger Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        function toggleDrawer(forceClose = false) {
+          if (!drawer) return;
+          const willOpen = forceClose ? false : drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !willOpen);
+          if (iconOpen) iconOpen.classList.toggle('hidden', willOpen);
+          if (iconClose) iconClose.classList.toggle('hidden', !willOpen);
+          if (menuBtn) menuBtn.setAttribute('aria-expanded', String(willOpen));
+        }
+
+        menuBtn && menuBtn.addEventListener('click', () => toggleDrawer());
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => toggleDrawer(true));
+        });
+
+        // Journey Tabs Filter
+        const tabs = document.querySelectorAll('.journey-tab');
+        const items = document.querySelectorAll('.timeline-item');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const filter = tab.dataset.filter;
+            tabs.forEach((t) => {
+              t.classList.remove('bg-cyber/20', 'text-cyber', 'border', 'border-cyber/30');
+              t.classList.add('text-slate-400');
+            });
+            tab.classList.remove('text-slate-400');
+            tab.classList.add('bg-cyber/20', 'text-cyber', 'border', 'border-cyber/30');
+
+            items.forEach((item) => {
+              const show = filter === 'all' || item.dataset.type === filter;
+              item.style.display = show ? '' : 'none';
+            });
+          });
+        });
+
+        // One-Click Copy Buttons
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            copyTextReliable(btn.dataset.copy, btn.dataset.label || 'Contact');
+          });
+        });
+
+        // Quick Message Composer
+        const form = document.getElementById('contact-form');
+        const confirmation = document.getElementById('form-confirmation');
+        const mailtoFallback = document.getElementById('mailto-fallback');
+
+        function syncMailto() {
+          const name = (document.getElementById('msg-name')?.value || '').trim();
+          const subject = (document.getElementById('msg-subject')?.value || 'Portfolio Inquiry').trim();
+          const body = (document.getElementById('msg-body')?.value || '').trim();
+          if (mailtoFallback) {
+            const fullSub = encodeURIComponent(`[Portfolio] ${subject}${name ? ' — ' + name : ''}`);
+            const fullBody = encodeURIComponent(body || 'Hi Sandeep, I came across your 4D portfolio and would love to connect.');
+            mailtoFallback.href = `mailto:sandeepswamiyou@gmail.com?subject=${fullSub}&body=${fullBody}`;
+          }
+        }
+
+        ['msg-name', 'msg-subject', 'msg-body'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', syncMailto);
+        });
+
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            syncMailto();
+            const submitBtn = document.getElementById('submit-msg-btn');
+            if (submitBtn) {
+              submitBtn.textContent = 'Transmitting...';
+              submitBtn.disabled = true;
+            }
+            setTimeout(() => {
+              if (submitBtn) {
+                submitBtn.textContent = 'Message Logged ✦';
+                submitBtn.disabled = false;
+              }
+              if (confirmation) confirmation.classList.remove('hidden');
+              SpatialEngine.pulse();
+              showToast('Message transmitted! Ready to connect with Sandeep.', '#10b981');
+              setTimeout(() => {
+                if (submitBtn) submitBtn.textContent = 'Transmit Message →';
+              }, 2600);
+            }, 520);
+          });
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         SAFE INITIALIZATION ON WINDOW LOAD
+      ----------------------------------------------------------------------- */
+      window.onload = function () {
+        try {
+          initBootSequence();
+          SpatialEngine.start();
+          initHyperLab();
+          initTypingSubtitle();
+          initSkillSphere();
+          initProjectMiniVisuals();
+          initProjectModal();
+          initMicroInteractions();
+          initScrollFeatures();
+          initUIControls();
+        } catch (err) {
+          console.error('Spatial portfolio initialization error:', err);
+          const boot = document.getElementById('boot-screen');
+          if (boot) boot.classList.add('boot-hidden');
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
